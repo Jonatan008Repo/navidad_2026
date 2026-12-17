@@ -1,0 +1,20 @@
+{
+  "name": "trivia-navidena",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "portable": "node portable/build.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
+    "qrcode-generator": "^2.0.4"
+  }
+}
