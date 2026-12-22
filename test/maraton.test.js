@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bank, catalog, createService} from '../game.js';
+import {bank, catalog, createService, points} from '../game.js';
 
 const config = {
   action:'create', online:false, teams:false, length:15, seconds:0,
@@ -11,17 +11,24 @@ function action(request,room,action,data={}) {
   return {token,...request({code,token,game,round,action,...data})};
 }
 
+// Every participant answers `length` questions of their own, one turn each, in a fixed rotation.
 function finish(request,room) {
   const ids=[];
-  for (let i=0;i<room.length;i++) {
+  const n=room.players.length;
+  const total=room.length*n;
+  const order=[];
+  for (let i=0;i<total;i++) {
     assert.equal(room.phase,'question');
     assert.equal(room.shown.length,i+1);
+    if (i<n) order.push(room.turn);
+    else assert.equal(room.turn,order[i%n]);
     ids.push(room.question.id);
-    for (const p of room.players) room=action(request,room,'answer',{id:p.id,answer:i%4});
+    room=action(request,room,'answer',{id:room.turn,answer:i%4});
     assert.equal(room.phase,'reveal');
     room=action(request,room,'next');
   }
   assert.equal(room.phase,'finished');
+  assert.deepEqual([...order].sort(),room.players.map(p=>p.id).sort());
   assert.deepEqual(room.shown,ids);
   assert.equal(new Set(ids).size,ids.length);
   return room;
@@ -45,6 +52,7 @@ test('Las siete categorías permiten cuatro partidas de 15 sin repetir, incluso 
       assert.ok(Number.isInteger(id) && !all.has(id));
       all.add(id);
     }
+    // The fifth game recycles the 15 oldest questions, oldest first.
     if (count===60) assert.deepEqual(finish(request,room).shown,ids.slice(0,15));
   }
 });
@@ -52,7 +60,8 @@ test('Las siete categorías permiten cuatro partidas de 15 sin repetir, incluso 
 test('El historial funciona entre partidas a solas, en equipos y con invitados en distintas salas', () => {
   const {request}=createService();
   const solo=finish(request,request(config));
-  const team=finish(request,request({...config,teams:true,names:['Rojo','Verde'],history:solo.shown}));
+  const team=finish(request,request({...config,length:5,teams:true,names:['Rojo','Verde','Azul'],history:solo.shown}));
+  assert.equal(team.shown.length,15);
   const history=[...solo.shown,...team.shown];
   const host=request({...config,online:true,names:[],history:solo.shown});
   const guest=request({action:'join',name:'Luz',code:host.code,history:team.shown});
@@ -85,41 +94,47 @@ test('Tiempo independiente por turno, sin puntos al vencer ni respuestas tardía
   let now=100;
   const {request}=createService(()=>now);
   const first=request({...config,names:['A','B'],seconds:15});
+  const owner=first.turn, other=first.next;
   now+=15000;
-  assert.throws(()=>action(request,first,'answer',{id:1,answer:1}),/turno/);
-  const second=action(request,first,'state');
-  assert.equal(second.players[0].timedOut,true);
-  assert.equal(second.deadline,now+15000);
-  now+=15000;
-  const revealed=action(request,second,'state');
+  assert.throws(()=>action(request,first,'answer',{id:owner,answer:1}),/terminó/);
+  const revealed=action(request,first,'state');
   assert.equal(revealed.phase,'reveal');
   assert.equal(revealed.deadline,null);
-  assert.ok(revealed.players.every(p=>p.timedOut && !p.score));
+  assert.deepEqual(revealed.players.map(p=>p.timedOut),revealed.players.map(p=>p.id===owner));
+  assert.ok(revealed.players.every(p=>!p.score));
+  now+=60000;
   const next=action(request,revealed,'next');
+  assert.equal(next.turn,other);
   assert.equal(next.deadline,now+15000);
   assert.ok(next.players.every(p=>!p.timedOut));
 });
 
-test('Reloj común en línea, puntaje una sola vez y vencimiento automático', () => {
+test('Reloj común en línea para el turno y vencimiento automático', () => {
   let now=0;
   const {request}=createService(()=>now);
   let host=request({...config,online:true,seconds:30});
   const guest=request({action:'join',name:'Luz',code:host.code});
   host=action(request,host,'start');
+  const session=id=>id===host.me?host:guest;
+  const first=host.turn, second=host.next;
   now+=12000;
   const g=action(request,guest,'state');
   assert.equal(g.deadline,host.deadline);
-  const q=bank.Tradiciones.find(q=>q.id===g.question.id);
-  const answer=g.question.options.indexOf(q.opciones[q.correcta]);
-  const waiting=action(request,g,'answer',{id:g.me,answer});
-  assert.equal(waiting.deadline,30000);
-  now+=18000;
-  assert.throws(()=>action(request,host,'answer',{id:host.me,answer}),/terminó/);
-  for(const player of [g,host]) {
+  assert.equal(g.turn,first);
+  const q=bank.Tradiciones.find(q=>q.id===host.question.id);
+  const answer=host.question.options.indexOf(q.opciones[q.correcta]);
+  const gained=points[host.question.level];
+  action(request,action(request,session(first),'state'),'answer',{id:first,answer});
+  host=action(request,host,'state');
+  host=action(request,host,'next');
+  assert.equal(host.turn,second);
+  assert.equal(host.deadline,42000);
+  now+=30000;
+  assert.throws(()=>action(request,action(request,session(second),'state'),'answer',{id:second,answer:0}),/terminó/);
+  for(const player of [guest,host]) {
     const result=action(request,player,'state');
     assert.equal(result.phase,'reveal');
-    assert.deepEqual(result.players.map(p=>p.score),[0,100]);
-    assert.deepEqual(result.players.map(p=>p.timedOut),[true,false]);
+    assert.deepEqual(Object.fromEntries(result.players.map(p=>[p.id,[p.score,p.timedOut]])),{[first]:[gained,false],[second]:[0,true]});
   }
 });
 

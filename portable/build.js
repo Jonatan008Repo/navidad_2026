@@ -15,7 +15,7 @@ function bundle(code, imports) {
 const platform = bundle(source('portable/platform.js'), {questions:'export default ' + source('data/preguntas.json')});
 const game = bundle(source('game.js'), {platform});
 const connection = bundle(source('portable/connection.js'), {game});
-const app = bundle(source('public/app.js'), {connection, reveal:source('public/reveal.js'), icons:source('public/icons.js'), sound:source('public/sound.js')})
+const app = bundle(source('public/app.js'), {connection, reveal:source('public/reveal.js'), progress:source('public/progress.js'), icons:source('public/icons.js'), sound:source('public/sound.js')})
   .replace('/art/titulo.svg',uri('image/svg+xml',read('public/art/titulo.svg')));
 const css = source('public/style.css')
   .replace('/jersey.woff2',uri('font/woff2',read('node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2')))
