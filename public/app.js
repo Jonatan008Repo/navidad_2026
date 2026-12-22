@@ -1,6 +1,7 @@
 import {revealFeedback} from './reveal.js';
 import {icon} from './icons.js';
 import {play} from './sound.js';
+import {accuracy, countdownAnnouncement, estimate, isLong, levels, optionLabel, pointsFor, tally} from './progress.js';
 import {api, loadCatalog, portable, qrcode} from './connection.js';
 
 const $ = selector => document.querySelector(selector);
@@ -20,17 +21,18 @@ function write(storage, name, value) {
   try { window[storage].setItem(key + name, JSON.stringify(value)); } catch { /* Private browsing */ }
 }
 const prefs = read('localStorage', 'settings', {sound:true, motion:!matchMedia('(prefers-reduced-motion: reduce)').matches});
+prefs.progress ??= true;
 let credentials = portable ? null : read('sessionStorage', 'room', null);
-let catalog = [], addresses = [], config, room, screen, modal, noticeId, pollId;
+let catalog = [], addresses = [], emojis = [], config, room, screen, modal, noticeId, pollId;
 let busy = false, reconnecting = false;
 const linkCode = portable ? '' : new URLSearchParams(location.search).get('sala') || '';
 function ding(type) {
   try { play(type, prefs.sound); } catch { /* A blocked audio device must not prevent play. */ }
 }
 const total = () => catalog.reduce((sum, c) => sum + c.count, 0);
+const available = names => catalog.filter(c => names.includes(c.name)).reduce((sum, c) => sum + c.count, 0);
 const world = 'Navidad en el mundo';
 const shortName = name => name === world ? 'Mundo' : escapeHTML(name);
-const waiting = p => !p.answered && !p.timedOut;
 const historyKey = 'preguntasMX';
 function seenQuestions() {
   const ids = read('localStorage', historyKey, []);
@@ -42,14 +44,30 @@ window.addEventListener('storage', e => {
 
 let deadline = 0;
 let checkingTime = false;
+// The countdown of a turn, or of the automatic advance after the solution.
 async function refreshTime() {
   const timer = $('#timer');
-  if (!timer || !deadline) return;
-  const seconds = Math.max(0, Math.ceil((deadline - Date.now())/1000));
+  if (!timer || !deadline || !room) return;
+  const asking = room.phase === 'question';
+  const span = (asking ? room.seconds : room.autoSeconds) * 1000;
+  const left = Math.max(0, deadline - Date.now());
+  const fill = $('#timefill');
+  if (fill) fill.style.width = Math.min(100, left * 100 / span) + '%';
+  const seconds = Math.ceil(left / 1000);
   if (timer.dataset.time !== String(seconds)) {
+    const first = !timer.dataset.time;
     timer.dataset.time = seconds;
     timer.textContent = seconds + ' s';
-    timer.classList.toggle('urgent', seconds <= 5);
+    timer.classList.toggle('warning', asking && seconds <= 10 && seconds > 5);
+    timer.classList.toggle('urgent', asking && seconds <= 5);
+    fill?.parentElement.classList.toggle('urgent', asking && seconds <= 5);
+    if (asking && !first) {
+      const live = $('#timer-live');
+      const message = countdownAnnouncement(seconds);
+      if (live && message) live.textContent = message;
+      // Only the device that answers ticks, so a room full of phones stays calm.
+      if (seconds > 0 && seconds <= 5 && (!room.online || room.me === room.turn)) ding('tick');
+    }
   }
   if (seconds || busy || checkingTime || reconnecting) return;
   timer.closest('.board').querySelectorAll('.option').forEach(button => button.disabled = true);
@@ -75,11 +93,14 @@ document.addEventListener('fullscreenchange', () => {
 });
 const labels = s => s.teams ? ['Equipo','Equipos'] : ['Jugador','Jugadores'];
 const playerName = p => escapeHTML(p.name);
+const tag = p => (p.emoji ? escapeHTML(p.emoji) + ' ' : '') + playerName(p);
+const emojiPicker = (value, label) => `<select name="emoji" class="emoji-pick" aria-label="${label}">` +
+  emojis.map(e => `<option ${e === value ? 'selected' : ''}>${escapeHTML(e)}</option>`).join('') + '</select>';
 const arrow = '<span class="arrow" aria-hidden="true"></span>';
 const cross = '<span class="cross" aria-hidden="true"></span>';
 const cmd = (act, text, cls = '', attrs = '') => '<button type="button" data-act="' + act + '" class="' + cls + '" ' + attrs + '>' + text + '</button>';
 const primary = (act, text, attrs = '') => cmd(act, text + arrow, 'big red', attrs);
-const title = text => '<h1>' + text + '</h1>';
+const title = text => '<h1 tabindex="-1">' + text + '</h1>';
 const hint = text => '<p class="hint">' + text + '</p>';
 const disabled = test => test ? 'disabled' : '';
 const field = (name, placeholder, value = '') => `<input autocomplete="off" name="${name}" maxlength="20" placeholder="${placeholder}" aria-label="${placeholder}" value="${escapeHTML(value)}">`;
@@ -93,12 +114,19 @@ function notice(message, error = false) {
   noticeId = setTimeout(() => node.textContent = '', 3600);
 }
 
+// A banner stays visible for as long as the connection is down; answers wait meanwhile.
+function setReconnecting(value) {
+  reconnecting = value;
+  $('#offline').hidden = !value;
+  document.body.classList.toggle('offline', value);
+}
+
 function clearSession() {
   dialog.close();
   clearTimeout(pollId);
   credentials = room = null;
   if (!portable) write('sessionStorage', 'room', null);
-  reconnecting = false;
+  setReconnecting(false);
   if (location.search) history.replaceState({}, '', location.pathname);
 }
 
@@ -121,15 +149,13 @@ async function sync() {
   if (busy || !credentials) return;
   const current = credentials;
   try {
-    const result = await api({...current, action:'state'});
+    // With our revision, the server answers "unchanged" and only sends the clock.
+    const result = await api({...current, action:'state', revision:room?.revision});
     if (current === credentials && !busy) update(result);
   } catch (e) {
     if (current !== credentials || busy) return;
     if (e.status) handleError(e);
-    else if (!reconnecting) {
-      reconnecting = true;
-      notice('Conexión perdida. Reconectando…', true);
-    }
+    else if (!reconnecting) setReconnecting(true);
   } finally { schedule(); }
 }
 
@@ -154,17 +180,19 @@ async function send(action, options = {}) {
     }
   } catch (e) {
     handleError(e);
-    if (credentials) reconnecting = true;
+    if (credentials && !e.status) setReconnecting(true);
   } finally {
     busy = false;
     document.body.classList.remove('pending');
+    document.querySelectorAll('.loading').forEach(node => { node.classList.remove('loading'); node.removeAttribute('aria-busy'); });
     schedule();
   }
 }
 
 function update(next) {
   if (reconnecting) notice('Conexión restablecida');
-  reconnecting = false;
+  setReconnecting(false);
+  if (next.unchanged && !room) return;
   if (room && room.revision > next.revision) return;
   deadline = next.deadline ? Date.now() + next.deadline - next.serverTime : 0;
   if (room && room.revision === next.revision) return;
@@ -180,12 +208,40 @@ function update(next) {
       ding('win');
     } else if (next.phase === 'reveal') {
       ding(revealFeedback(next).sound);
+      answered(next);
     } else ding('join');
   }
   if ((modal === 'scores' && switched) || (modal === 'early' && next.phase !== 'question')) dialog.close();
   if (modal === 'scores' && dialog.open) openModal('scores','Marcador',standings(next.phase === 'reveal'));
   show('room', switched);
   if (switched && next.phase === 'finished' && prefs.motion) celebrate();
+  if (switched && next.phase === 'reveal') popEmoji(next);
+}
+
+// Vibrate and count local progress only on the device that answered (any device on one screen).
+function answered(view) {
+  const player = view.players.find(p => p.id === view.turn);
+  if (!player || (view.online && view.me !== view.turn)) return;
+  const hit = player.answered && player.answer === view.correct;
+  // Browsers refuse to vibrate before the first real tap on the page.
+  if (prefs.sound && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(hit ? 40 : [40, 60, 40]);
+  const counted = view.matchId + ':' + view.round;
+  if (prefs.progress && read('localStorage', 'progressLast', '') !== counted) {
+    write('localStorage', 'progress', tally(read('localStorage', 'progress', {}), view.question.category, hit));
+    write('localStorage', 'progressLast', counted);
+  }
+}
+
+// The answering participant's emoji fades in and out; it shows without fading if animations are off.
+function popEmoji(view) {
+  const player = view.players.find(p => p.id === view.turn);
+  if (!player?.answered || !player.emoji) return;
+  const node = document.createElement('div');
+  node.className = 'emoji-pop';
+  node.setAttribute('aria-hidden', 'true');
+  node.textContent = player.emoji;
+  main.append(node);
+  setTimeout(() => node.remove(), 1900);
 }
 
 function celebrate() {
@@ -209,7 +265,7 @@ function remember() {
   const id = room.matchId;
   if (records.some(r => r.id === id)) return;
   const date = new Date().toLocaleDateString('es', {day:'numeric', month:'short', year:'numeric'});
-  const entries = room.players.map(p => ({id, date, name:p.name, score:p.score, max:room.length * 100}));
+  const entries = room.players.map(p => ({id, date, name:p.name, score:p.score, accuracy:accuracy(p), best:p.best}));
   const list = [...records, ...entries].sort((a,b) => b.score - a.score);
   write('localStorage', 'records', list.slice(0, 10));
 }
@@ -241,7 +297,7 @@ function home() {
 }
 
 function defaults(categories = catalog.map(c => c.name).filter(name => name !== world)) {
-  return {online:false, teams:false, seconds:prefs.seconds ?? 30, length:10, challenges:true, count:2, hostPlays:false, categories, names:[]};
+  return {online:false, teams:false, seconds:prefs.seconds ?? 30, length:10, challenges:true, autoNext:false, count:2, hostPlays:false, categories, names:[]};
 }
 
 function group(name, options) {
@@ -255,27 +311,38 @@ function toggle(key, text, value) {
 
 function setup() {
   const noun = labels(config)[1];
-  const remaining = catalog.filter(c => config.categories.includes(c.name)).reduce((sum, c) => sum + c.count, 0);
+  const remaining = available(config.categories);
+  const needed = config.online ? config.length : config.length * config.count;
+  // Two columns in landscape; in portrait .col is display:contents and CSS order restores this sequence.
   return `${title('Crear partida')}
     <div class="fields">
-      <div>${portable ? '<h3>Una pantalla</h3>' : group('online', [[false,'Una pantalla'],[true,'Varios dispositivos']])}
-        ${hint(config.online ? 'Comparte un código o QR para que cada participante responda.' : 'El anfitrión anota las respuestas de todos en este dispositivo.')}</div>
+      <div class="col">
+      <div class="mode">${portable ? '<h3>Una pantalla</h3>' : group('online', [[false,'Una pantalla'],[true,'Varios dispositivos']])}
+        ${hint((config.online ? 'Comparte un código o QR. Cada participante responde desde su dispositivo.' : 'El anfitrión anota la respuesta de cada turno en este dispositivo.') + ' Se juega por turnos, con una pregunta distinta para cada uno.')}</div>
       <div class="pair">
         <div><h3>Participantes</h3>${group('teams', [[false,'Jugadores'],[true,'Equipos']])}</div>
-        <div><h3>Preguntas</h3>${group('length', [[5,'5'],[10,'10'],[15,'15']])}</div>
+        <div><h3>Preguntas por ${labels(config)[0].toLowerCase()}</h3>${group('length', [[5,'5'],[10,'10'],[15,'15']])}</div>
       </div>
       ${config.online ? toggle('hostPlays','Yo también juego',config.hostPlays) :
         `<div class="line"><b>N.º de ${noun.toLowerCase()}</b>
           <div class="stepper">${cmd('minus','−','choice','aria-label="Restar" ' + disabled(config.count <= 1))}
             <strong>${config.count}</strong>${cmd('plus','+','choice','aria-label="Sumar" ' + disabled(config.count >= 12))}</div></div>`}
-      <div><div class="line"><h3>Categorías</h3>
+      <div class="late"><h3>Tiempo por turno</h3>${group('seconds',timeOptions)}</div>
+      <div class="late">${toggle('challenges','Retos divertidos al fallar',config.challenges)}</div>
+      </div>
+      <div class="col">
+      <div class="topics"><div class="line"><h3>Categorías</h3>
         ${cmd('all', config.categories.length === catalog.length ? 'Desmarcar todas' : 'Marcar todas','link')}</div>
         <div class="categories">${catalog.map((c,i) => cmd('pick', icon(c.name) + escapeHTML(c.name), 'choice' + (c.name === world ? ' worldwide' : ''), `data-index="${i}" aria-pressed="${config.categories.includes(c.name)}"`)).join('')}</div>
       </div>
-      <div><h3>Tiempo por ${config.online ? 'pregunta' : 'turno'}</h3>${group('seconds',timeOptions)}</div>
-      ${toggle('challenges','Retos divertidos al fallar',config.challenges)}
-      ${remaining < config.length ? hint('Selecciona suficientes categorías para completar la partida.') : ''}
-      ${primary('continue',config.online && !config.hostPlays ? 'Crear sala' : 'Continuar',disabled(remaining < config.length))}
+      <div class="late">${toggle('autoNext','Pasar solo al siguiente turno',config.autoNext)}</div>
+      <div class="finish">
+        <div class="summary">${config.online ? config.length + ' preguntas por participante' : needed + ' preguntas en total · ≈ ' + estimate(needed, config.seconds) + ' min'}</div>
+        ${!config.online && isLong(needed) && remaining >= needed ? hint('Partida larga. Con 5 preguntas por ' + labels(config)[0].toLowerCase() + ' termina antes.') : ''}
+        ${remaining < needed ? hint(`Se necesitan ${needed} preguntas y las categorías elegidas tienen ${remaining}. Añade categorías o reduce las preguntas.`) : ''}
+        ${primary('continue',config.online && !config.hostPlays ? 'Crear sala' : 'Continuar',disabled(remaining < needed))}
+      </div>
+      </div>
     </div>`;
 }
 
@@ -283,9 +350,10 @@ function namesForm() {
   const {online, count, names} = config;
   const noun = labels(config)[0];
   return `<form id="names">${title(online ? 'Tu nombre' : '¿Quién juega?')}
-    ${hint(online ? 'También dirigirás la sala.' : 'Puedes usar los nombres sugeridos o escribir los tuyos.')}
+    ${hint((online ? 'También dirigirás la sala.' : 'Puedes usar los nombres sugeridos o escribir los tuyos.') + ' Elige un emoji navideño: aparecerá cada vez que respondas.')}
     <div class="name-list">${Array.from({length:online ? 1 : count}, (_,i) =>
-      '<label><span>' + (i+1) + '</span>' + field('player',noun + ' ' + (i+1),names[i] || '') + '</label>').join('')}</div>
+      '<div><span>' + (i+1) + '</span>' + emojiPicker(config.emojis?.[i] ?? emojis[i % emojis.length], 'Emoji de ' + noun.toLowerCase() + ' ' + (i+1)) +
+      field('player',noun + ' ' + (i+1),names[i] || '') + '</div>').join('')}</div>
     ${primary('begin',online ? 'Crear sala' : 'Empezar partida')}
   </form>`;
 }
@@ -295,6 +363,8 @@ function join() {
     ${title('Unirse a partida')}
     <label>Código de la sala<input type="text" name="code" class="pin" required autocomplete="off" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="00000" value="${/^\d{5}$/.test(linkCode) ? linkCode : ''}"></label>
     <label>Tu nombre o el de tu equipo<input name="player" maxlength="20" autocomplete="nickname" required placeholder="Ej. Los renos"></label>
+    <label>Tu emoji navideño${emojiPicker(emojis[Math.floor(Math.random() * emojis.length)], 'Tu emoji navideño')}</label>
+    ${hint('Aparecerá cada vez que respondas.')}
     <button class="big green">Entrar a la sala${arrow}</button>
   </form>`;
 }
@@ -314,6 +384,9 @@ function shareBox() {
     <div><div class="address">${escapeHTML(url)}</div>${cmd('copy','Copiar enlace','choice')}</div>`;
 }
 function lobby() {
+  const needed = room.length * room.players.length;
+  const remaining = available(room.categories);
+  const short = needed > remaining;
   return `${title('Sala de espera')}
     <div class="invite"><div class="room-code">Código de sala<strong>${room.code}</strong></div>
     ${room.host ? `
@@ -321,79 +394,112 @@ function lobby() {
       ${addresses.length > 1 ? '<label class="network">Red local <select id="network">' + addresses.map((ip,i) => `<option value="${i}" ${$('#network')?.value === String(i) ? 'selected' : ''}>${ip}</option>`).join('') + '</select></label>' : ''}
       ${hint('Escaneen el QR o entren con el código desde la misma web.' + (addresses.length ? ' Usen la misma red Wi-Fi.' : ''))}` :
       hint('Ya estás dentro. El anfitrión iniciará la partida.')}
-    </div><div class="guests"><div class="summary">${room.length} preguntas · ${room.seconds ? room.seconds + ' s' : 'Sin límite'} · ${room.categories.length} categorías · ${room.challenges ? 'Con' : 'Sin'} retos</div>
+    </div><div class="guests"><div class="summary">${room.length} preguntas por ${labels(room)[0].toLowerCase()} · ${room.seconds ? room.seconds + ' s' : 'Sin límite'} · ${room.categories.length} categorías · ${room.challenges ? 'Con' : 'Sin'} retos</div>
     <h3>${labels(room)[1]} (${room.players.length}/24)</h3>
-    <div class="roster">${room.players.map(p => `<div>${playerName(p)}${p.id === room.me ? ' (tú)' :
+    <div class="roster">${room.players.map(p => `<div>${tag(p)}${p.id === room.me ? ' (tú)' :
       room.host ? cmd('remove',cross,'tiny',`data-id="${p.id}" aria-label="Quitar a ${playerName(p)}"`) : ''}</div>`).join('') ||
       hint('Para empezar, pide a un jugador que se una con el QR o el código.')}</div>
-    ${room.host ? primary('start','Empezar partida',disabled(!room.players.length)) : ''}</div>`;
+    ${room.players.length ? '<div class="summary">' + needed + ' preguntas en total · ≈ ' + estimate(needed, room.seconds) + ' min' + (room.autoNext ? ' · avance automático' : '') + '</div>' : ''}
+    ${room.host && !short && isLong(needed) ? hint('Partida larga. Si prefieren algo más corto, creen otra sala con 5 preguntas por participante.') : ''}
+    ${room.host && short ? hint(`Con ${room.players.length} ${labels(room)[1].toLowerCase()} se necesitan ${needed} preguntas y las categorías elegidas tienen ${remaining}. Quita participantes o crea otra sala con más categorías.`) : ''}
+    ${room.host ? primary('start','Empezar partida',disabled(!room.players.length || short)) : ''}</div>`;
 }
 
-function standings(results = false, activeId) {
+// Only the participant whose turn it is answers each question.
+const streakBadge = p => p.streak >= 2 ? `<span class="streak" title="Racha de ${p.streak} aciertos">🔥${p.streak}</span>` : '';
+function standings(results = false, activeId, final = false) {
   const players = [...room.players].sort((a,b) => b.score - a.score);
+  const gain = pointsFor(room.question?.level);
   return '<ol class="standings">' + players.map(p => {
     const rank = players.findIndex(other => other.score === p.score) + 1;
     const hit = p.answered && p.answer === room.correct;
-    const delta = p.timedOut ? 'Tiempo' : !p.answered ? '—' : 'ABCD'[p.answer] + (hit ? ' ✓ +100' : ' × +0');
-    return `<li class="${activeId === p.id ? 'active-player' : ''}" title="${playerName(p)}"><span class="place">${rank}</span><span class="pname">${playerName(p)}${p.id === room.me ? ' (tú)' : ''}</span>
-      ${results ? '<span class="' + (hit ? 'plus' : 'miss') + '">' + delta + '</span>' : ''}
-      ${!results && room.phase === 'question' ? '<span class="response" aria-label="' + (p.timedOut ? 'Tiempo agotado' : p.answered ? 'Respondió' : 'Pendiente') + '">' + (p.timedOut ? '×' : p.answered ? '✓' : '·') + '</span>' : ''}
+    const delta = p.timedOut ? 'Tiempo' : !p.answered ? '—' : 'ABCD'[p.answer] + (hit ? ' ✓ +' + gain : ' × +0');
+    const current = p.id === room.turn;
+    return `<li class="${activeId === p.id ? 'active-player' : ''}" title="${playerName(p)}"><span class="place">${rank}</span><span class="pname">${tag(p)}${p.id === room.me ? ' (tú)' : ''}${final ? '' : streakBadge(p)}
+        ${final ? `<small>${accuracy(p)} % de aciertos · mejor racha ${p.best}</small>` : ''}</span>
+      ${results && current ? '<span class="' + (hit ? 'plus' : 'miss') + '">' + delta + '</span>' : ''}
+      ${!results && current && room.phase === 'question' ? '<span class="response" aria-label="Turno actual">▶</span>' : ''}
       <strong>${p.score} pts</strong></li>`;
   }).join('') + '</ol>';
 }
 
 function question() {
-  const {question:q, length, round, players, online, host, phase, dare} = room;
+  const {question:q, length, players, online, host, phase, dare, turnRound, last} = room;
   const me = players.find(p => p.id === room.me);
-  const turn = online ? me : players.find(waiting);
-  const pending = players.filter(waiting);
+  const turn = players.find(p => p.id === room.turn);
+  const following = players.find(p => p.id === room.next && p.id !== room.turn);
+  const mine = online ? me && me === turn : true;
   const revealed = phase === 'reveal';
-  const canAnswer = !revealed && turn && !turn.answered;
+  const canAnswer = !revealed && turn && mine && !turn.answered;
   const result = revealed ? revealFeedback(room) : null;
-  const personal = online ? me : players.length === 1 ? players[0] : turn;
+  const personal = online ? me : turn;
+  const solo = !online && players.length === 1;
   let status;
-  if (result) status = result.status;
-  else if (!online) status = 'Turno de ' + playerName(turn);
-  else if (!me) status = 'Esperando respuestas…';
-  else status = canAnswer ? 'Elige tu respuesta, ' + playerName(me) : '¡Respuesta enviada!';
+  if (result) status = (turn?.answered && turn.emoji ? escapeHTML(turn.emoji) + ' ' : '') + escapeHTML(result.status);
+  else if (solo) status = escapeHTML(turn.emoji) + ' Elige tu respuesta';
+  else if (online && mine) status = 'Tu turno, ' + tag(me);
+  else status = 'Turno de ' + tag(turn) + (online ? ' <span class="thinking">está pensando<i>.</i><i>.</i><i>.</i></span>' : '');
   const size = players.length > 12 ? 'many' : players.length > 7 ? 'medium' : '';
-  return `<div class="board${me || !online && players.length === 1 ? ' individual' : ''}"><div class="line question-top">
-      <span>${icon(q.category)}${escapeHTML(q.category)}</span>
-      ${!revealed && room.seconds ? '<span id="timer" role="timer" aria-label="Tiempo restante"></span>' : ''}
-      <span>${round+1} / ${length}</span>
+  const clock = revealed ? room.autoNext && room.deadline : room.seconds;
+  return `<div class="board${me || solo ? ' individual' : ''}"><div class="line question-top">
+      <span>${icon(q.category)}${escapeHTML(q.category)} <em class="level l${q.level}">${levels[q.level]} · ${pointsFor(q.level)}</em></span>
+      ${clock ? `<span id="timer" role="timer" aria-label="${revealed ? (last ? 'Resultados en' : 'Siguiente turno en') : 'Tiempo restante'}"></span>` : ''}
+      <span>${turnRound} / ${length}</span>
     </div>
-    <div class="progress"><div style="width:${(round+1)*100/length}%"></div></div>
+    ${clock ? '<div class="timebar' + (revealed ? ' auto' : '') + '" aria-hidden="true"><div id="timefill"></div></div>' : `<div class="progress"><div style="width:${turnRound*100/length}%"></div></div>`}
+    <span id="timer-live" class="sr-only" aria-live="assertive"></span>
     <div class="turn" role="status"><span class="${result?.sound === 'miss' ? 'miss' : result?.sound === 'good' ? 'plus' : ''}">${status}</span>
+      ${turn ? streakBadge(turn) : ''}
       ${personal ? '<span class="personal">' + (revealed ? 'Total ' : ' · ') + personal.score + ' pts</span>' : ''}
-      ${result?.detail ? '<small>' + result.detail + '</small>' : ''}</div>
-    <h1 class="question">${escapeHTML(q.text)}</h1>
+      ${result?.detail ? '<small>' + escapeHTML(result.detail) + '</small>' : ''}</div>
+    <h1 class="question" tabindex="-1">${escapeHTML(q.text)}</h1>
     <div class="options">${q.options.map((option,i) => {
       const flag = result ? result.flags[i] : me?.answer === i ? 'selected' : '';
       const marker = flag === 'right' ? '✓' : flag === 'wrong' ? '×' : '';
-      return cmd('answer',`<span>${'ABCD'[i]}</span>${escapeHTML(option)}${marker ? '<b>' + marker + '</b>' : ''}`,'option ' + flag, 'data-index="' + i + '" ' + disabled(!canAnswer));
+      return cmd('answer',`<span>${'ABCD'[i]}</span>${escapeHTML(option)}${marker ? '<b aria-hidden="true">' + marker + '</b>' : ''}`,'option ' + flag,
+        'data-index="' + i + '" aria-label="' + escapeHTML(optionLabel('ABCD'[i], option, flag)) + '" ' + disabled(!canAnswer));
     }).join('')}</div>
     ${revealed ? `
       ${dare ? `<div class="dare"><strong>Reto opcional · ${escapeHTML(dare.name)}</strong>${escapeHTML(dare.text)}</div>` : ''}
-      ${host ? primary('next',round + 1 === length ? 'Ver resultados' : 'Siguiente pregunta') : hint('Esperando al anfitrión…')}` :
-      `<div class="summary">${online ? (players.length - pending.length) + ' de ' + players.length + ' respuestas' : 'Turno ' + (players.length - pending.length + 1) + ' de ' + players.length}</div>
+      ${host ? primary('next',last ? 'Ver resultados' : 'Siguiente turno') : hint('Esperando al anfitrión…')}` :
+      `${solo ? '' : '<div class="summary">Pregunta ' + turnRound + ' de ' + length + ' para ' + playerName(turn) + (following ? ' · Después: ' + tag(following) : '') + '</div>'}
       ${online && host ? cmd('early','Cerrar pregunta','link') : ''}
-      ${!online && players.length > 1 ? hint('El anfitrión registra una respuesta por ' + labels(room)[0].toLowerCase() + '.') : ''}`}
+      ${online && !mine ? hint('Solo responde ' + playerName(turn) + '. ¡Sin soplar!') : ''}
+      ${canAnswer && matchMedia('(pointer:fine)').matches ? hint('Atajos de teclado: A–D o 1–4') : ''}`}
     </div>
     <aside class="live ${size}" aria-label="Puntos de la partida">
       <h3>${icon('trophy')} Marcador</h3>
-      ${standings(revealed,online ? me?.id : turn?.id)}
+      ${standings(revealed,turn?.id)}
     </aside>`;
+}
+
+// Online each player reviews their own misses; on one screen, everyone's.
+function review() {
+  const people = room.online ? room.players.filter(p => p.id === room.me) : room.players;
+  const items = people.flatMap(p => (p.misses ?? []).map(m => ({...m, who:p})));
+  if (!people.length) return '';
+  if (!items.length) return hint('¡Sin fallos! No hay preguntas que repasar.');
+  return `<details class="review"><summary>Repasar ${items.length} ${items.length === 1 ? 'pregunta fallada' : 'preguntas falladas'}</summary><ul>
+    ${items.map(m => `<li>${people.length > 1 ? '<b>' + tag(m.who) + '</b> · ' : ''}<small>${escapeHTML(m.category)}</small>
+      <p>${escapeHTML(m.text)}</p>
+      <span class="plus">✓ ${escapeHTML(m.correct)}</span> ${m.answer === null ? '<span class="miss">Sin respuesta</span>' : '<span class="miss">× ' + escapeHTML(m.answer) + '</span>'}</li>`).join('')}
+  </ul></details>`;
 }
 
 function finished() {
   const best = Math.max(...room.players.map(p => p.score));
   const winners = room.players.filter(p => p.score === best);
+  const me = room.players.find(p => p.id === room.me);
+  const solo = !room.online && room.players.length === 1 ? room.players[0] : null;
+  const own = me ?? solo;
   return `<div class="end-summary"><div class="trophy">${icon('trophy')}</div>
     ${title(!best ? '¡Fin de la partida!' : winners.length > 1 ? '¡Empate!' : '¡Tenemos ganador!')}
-    ${best ? '<div class="turn">' + winners.map(playerName).join(' · ') + '</div>' : ''}
-    ${hint('Resultado final · ' + room.length + ' preguntas')}
+    ${best ? '<div class="turn">' + winners.map(tag).join(' · ') + '</div>' : ''}
+    ${own ? `<div class="mystats"><div><strong>${own.score}</strong>puntos</div><div><strong>${accuracy(own)} %</strong>aciertos (${own.hits} de ${own.asked})</div><div><strong>🔥${own.best}</strong>mejor racha</div></div>` : ''}
+    ${hint('Resultado final · ' + room.length + ' preguntas por ' + labels(room)[0].toLowerCase())}
+    ${review()}
     ${room.host ? primary('again',room.online ? 'Volver a la sala' : 'Jugar de nuevo') : hint('Espera en esta pantalla para la revancha.')}
-    ${cmd('home','Ir al inicio','link')}</div>${standings()}`;
+    ${cmd('home','Ir al inicio','link')}</div>${standings(false, null, true)}`;
 }
 
 function show(next, reset = true) {
@@ -404,11 +510,20 @@ function show(next, reset = true) {
   const views = {home,setup,names:namesForm,join,lobby,question,reveal:question,finished};
   document.body.dataset.page = page;
   const view = views[page]();
+  // Re-rendering replaces the buttons: remember which one had focus to give it back.
+  const active = document.activeElement;
+  const focused = active && active !== main && main.contains(active);
+  const signature = focused ? focusSignature(active) : null;
   main.innerHTML = page === 'home' ? view : '<section class="panel ' + page + (reset ? ' enter' : '') + '">' + view + '</section>';
   refreshTime();
   fitLandscape();
   if (reset) window.scrollTo(0,0);
+  if (!focused) return;
+  const same = [...main.querySelectorAll('[data-act], [id]')].find(node => focusSignature(node) === signature);
+  if (same && !same.disabled && !reset) same.focus({preventScroll:true});
+  else (main.querySelector('.option:not([disabled])') ?? main.querySelector('h1'))?.focus({preventScroll:true});
 }
+const focusSignature = node => [node.id, ...['act', 'key', 'value', 'index', 'id'].map(k => node.dataset?.[k] ?? '')].join('|');
 
 // Fit long questions, large groups and optional challenges when mirroring a phone.
 function fitLandscape() {
@@ -441,7 +556,8 @@ dialog.addEventListener('click', event => {
 
 function settings() {
   openModal('settings','Ajustes','<div class="fields">' +
-    toggle('sound','Efectos de sonido',prefs.sound) + toggle('motion','Nieve y animaciones',prefs.motion) +
+    toggle('sound','Sonido y vibración',prefs.sound) + toggle('motion','Nieve y animaciones',prefs.motion) +
+    toggle('progress','Guardar mi progreso en este dispositivo',prefs.progress) +
     '<label>Tiempo predeterminado<select id="default-time">' + timeOptions.map(([n,text]) => '<option value="' + n + '" ' + (n === (prefs.seconds ?? 30) ? 'selected' : '') + '>' + text + '</option>').join('') + '</select></label>' +
     hint('Para partidas nuevas y el modo a solas. El reloj sigue corriendo durante el juego.') +
     primary('dismiss','Listo') + '</div>');
@@ -452,21 +568,30 @@ function help() {
     <p>En <b>Crear partida</b>, elijan si compiten individualmente o por equipos. Seleccionen las categorías y el número de preguntas.</p>
     <p>Por defecto juegas con temas para México. Activa <b>Navidad en el mundo</b> para incluir otros países. Primero salen las preguntas que nadie ha visto. Cuando se acaban, vuelven las más antiguas.</p>
     <h3>2. Elijan cómo responder</h3>
-    <p><b>Una pantalla</b> · El anfitrión lee la pregunta y registra una opción por participante. Para que sea un secreto, decidan todos su letra antes de indicarla.</p>
-    ${portable ? '<p><b>Jugar a solas</b> · Practica con cinco preguntas al azar sin retos. Para jugar desde varios dispositivos, usa la versión con servidor.</p>' : '<p><b>Varios dispositivos</b> · Entren con el código en esta misma web o escaneen el QR. Un dispositivo por jugador o equipo. El anfitrión puede jugar y decide cuándo avanzar.</p>'}
+    <p>Se juega <b>por turnos</b>. Cada jugador o equipo recibe su propia pregunta y solo él responde. El número de preguntas elegido es para cada participante.</p>
+    <p><b>Una pantalla</b> · El anfitrión lee la pregunta de quien tiene el turno y registra su respuesta.</p>
+    ${portable ? '<p><b>Jugar a solas</b> · Practica con cinco preguntas al azar sin retos. Para jugar desde varios dispositivos, usa la versión con servidor.</p>' : '<p><b>Varios dispositivos</b> · Entren con el código en esta misma web o escaneen el QR. Un dispositivo por jugador o equipo. Todos ven la pregunta, pero solo responde quien tiene el turno. El anfitrión puede jugar y decide cuándo avanzar.</p>'}
     <p>Para jugar en la tele, activa <b>Duplicar pantalla</b> en tu celular, gíralo en horizontal y toca <b>TV</b> para ampliar la imagen.</p>
     <h3>3. ¡A sumar puntos!</h3>
-    <p>En una pantalla, cada turno tiene su tiempo. En línea todos comparten el reloj. Si se acaba el tiempo, esa respuesta vale 0 puntos.</p>
-    <p>Cada acierto vale <b>100 puntos</b>. Al responder todos se muestra la solución. Si activaron los retos, alguien que falló recibe un desafío opcional. ¡Gana quien más puntos acumule!</p>
+    <p>Las preguntas son <b>fáciles (100 puntos)</b>, <b>medias (150)</b> o <b>difíciles (200)</b>. Todos empiezan con fáciles: dos aciertos seguidos suben el nivel y un fallo lo baja.</p>
+    <p>Cada turno tiene su tiempo. Si se acaba, esa pregunta vale 0 puntos. Si activaron los retos, quien falla recibe un desafío opcional. ¡Gana quien más puntos acumule!</p>
+    <p>Al final verán la precisión, la mejor racha 🔥 y un repaso de las preguntas falladas. Con teclado, responde con <b>A–D</b> o <b>1–4</b>.</p>
     </div>${primary('dismiss','¡Entendido!')}`);
 }
 function records() {
   const list = read('localStorage', 'records', []);
+  const progress = read('localStorage', 'progress', {});
+  const topics = catalog.filter(c => progress[c.name]?.asked);
   openModal('records','Récords',hint('Las 10 mejores puntuaciones en este dispositivo.') +
     (list.length ? '<ol class="standings">' + list.map((r,i) => `<li><span class="place">${i+1}</span>
-      <span class="pname">${escapeHTML(r.name)}<small>${escapeHTML(r.date)}</small></span>
-      <strong>${r.score} / ${r.max}</strong></li>`).join('') + '</ol>' :
+      <span class="pname">${escapeHTML(r.name)}<small>${escapeHTML(r.date)}${r.accuracy === undefined ? '' : ' · ' + r.accuracy + ' % · 🔥' + r.best}</small></span>
+      <strong>${r.score}${r.max ? ' / ' + r.max : ' pts'}</strong></li>`).join('') + '</ol>' :
       '<div class="empty">' + icon('trophy') + '<p>Termina tu primera partida para ver los resultados aquí.</p></div>') +
+    (topics.length ? '<h3>Tu progreso por categoría</h3><ul class="progress-list">' + topics.map(c => {
+      const score = accuracy(progress[c.name]);
+      return `<li><span>${icon(c.name)}${shortName(c.name)}</span><span>${score} % · ${progress[c.name].asked} preguntas</span>
+        <div class="meter" role="img" aria-label="${score} % de aciertos en ${escapeHTML(c.name)}"><div style="width:${score}%"></div></div></li>`;
+    }).join('') + '</ul>' + cmd('askClear','Borrar mi progreso','link') : '') +
     primary('dismiss','Volver'));
 }
 function category(i) {
@@ -488,7 +613,9 @@ function back() {
       'Se borrará tu puntuación y solo podrás volver a entrar si la sala sigue en espera.', 'leave', 'Sí, salir');
   }
   if (screen === 'names') {
-    config.names = new FormData($('#names')).getAll('player');
+    const form = new FormData($('#names'));
+    config.names = form.getAll('player');
+    config.emojis = form.getAll('emoji');
     show('setup');
   } else {
     clearSession();
@@ -516,7 +643,8 @@ async function copyLink() {
 function beginGame() {
   const names = [...document.querySelectorAll('#names input[name=player]')].map((input,i) =>
     input.value.trim() || labels(config)[0] + ' ' + (i+1));
-  return send('create',{...config,names});
+  const chosen = [...document.querySelectorAll('#names select[name=emoji]')].map(select => select.value);
+  return send('create',{...config,names,emojis:chosen});
 }
 
 document.addEventListener('click', event => {
@@ -524,6 +652,9 @@ document.addEventListener('click', event => {
   if (!button || busy || button.disabled) return;
   const {act,key,value,index,id} = button.dataset;
   const i = Number(index);
+  const sends = ['answer','next','start','again','reveal','remove','leave','begin','continue','practice'].includes(act);
+  if (reconnecting && sends && act !== 'leave') return notice('Sin conexión. Espera a que vuelva la red para continuar.', true);
+  if (sends) { button.classList.add('loading'); button.setAttribute('aria-busy', 'true'); }
   if (act !== 'sound' && key !== 'sound') ding('click');
   switch (act) {
     case 'dismiss': return dialog.close();
@@ -574,14 +705,17 @@ document.addEventListener('click', event => {
     case 'begin': return beginGame();
     case 'continue':
       if (config.online && !config.hostPlays) return send('create',{...config,names:[]});
+      button.classList.remove('loading');
       return show('names');
     case 'copy': return copyLink();
+    case 'askClear': return confirmChoice('¿Borrar tu progreso?', 'Se borrarán los aciertos por categoría guardados en este dispositivo. Los récords se conservan.', 'clearProgress', 'Sí, borrar');
+    case 'clearProgress':
+      write('localStorage', 'progress', {});
+      dialog.close();
+      return notice('Progreso borrado');
     case 'remove': return send('remove',{id:Number(id)});
-    case 'early': return confirmChoice('¿Cerrar pregunta?', 'Quienes no hayan respondido se quedarán sin puntos en esta pregunta.', 'reveal','Mostrar solución');
-    case 'answer': {
-      const who = room.online ? room.me : room.players.find(waiting).id;
-      return send('answer',{id:who,answer:i});
-    }
+    case 'early': return confirmChoice('¿Cerrar pregunta?', 'Si aún no respondió, ' + playerName(room.players.find(p => p.id === room.turn)) + ' se quedará sin puntos en esta pregunta.', 'reveal','Mostrar solución');
+    case 'answer': return send('answer',{id:room.turn,answer:i});
     case 'leave':
     case 'reveal':
     case 'start':
@@ -599,9 +733,11 @@ document.addEventListener('click', event => {
 
 document.addEventListener('submit', event => {
   event.preventDefault();
+  if (busy) return;
   const data = new FormData(event.target);
+  event.submitter?.classList.add('loading');
   ding('click');
-  if (event.target.id === 'join') send('join',{code:data.get('code'), name:data.get('player')});
+  if (event.target.id === 'join') send('join',{code:data.get('code'), name:data.get('player'), emoji:data.get('emoji')});
   else if (event.target.id === 'names') beginGame();
 });
 document.addEventListener('change', e => {
@@ -617,6 +753,14 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !document.fullscreenElement && !busy && !dialog.open && screen !== 'home') back();
+  // Answer with A–D or 1–4 when the buttons are enabled, unless typing in a field.
+  if (screen !== 'room' || room?.phase !== 'question' || dialog.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, select, textarea')) return;
+  const index = Math.max('abcd'.indexOf(e.key.toLowerCase()), '1234'.indexOf(e.key));
+  const option = index >= 0 && main.querySelector(`.option[data-index="${index}"]`);
+  if (option && !option.disabled) {
+    e.preventDefault();
+    option.click();
+  }
 });
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && credentials) sync();
@@ -625,7 +769,7 @@ document.addEventListener('visibilitychange', () => {
 async function init() {
   main.innerHTML = spinner;
   try {
-    ({catalog, addresses} = await loadCatalog());
+    ({catalog, addresses, emojis} = await loadCatalog());
     applyPrefs();
     if (linkCode && linkCode !== credentials?.code) clearSession();
     if (credentials) await sync();

@@ -2,6 +2,8 @@ import {bank, randomInt, secret} from './platform.js';
 
 export {bank};
 export const catalog = Object.entries(bank).map(([name, questions]) => ({name, count: questions.length}));
+// Each participant picks one; it appears whenever they answer.
+export const emojis = ['🎅','🤶','🦌','⛄','🎄','🎁','⭐','🔔','🍪','🧦','❄️','🛷','🍬','🕯️','🎶','🌟'];
 const dares = [
   'Imita la risa de Santa con voz de robot.',
   'Canta un villancico como si fueras una estrella de rock.',
@@ -67,6 +69,7 @@ function deal(categories, length, history) {
       if (draw.length === length) break;
     }
   }
+  const fresh = draw.length;
   if (draw.length < length) {
     const eligible = new Map(categories.flatMap(name => bank[name].map(q => [q.id, [name,q]])));
     for (const id of history) {
@@ -74,21 +77,35 @@ function deal(categories, length, history) {
       if (draw.length === length) break;
     }
   }
-  return draw.map(([category, {id, pregunta, opciones, correcta}]) => {
+  return draw.map(([category, {id, pregunta, opciones, correcta, dificultad}], i) => {
     const order = shuffle([0,1,2,3]);
-    return {id, category, text:pregunta, options:order.map(i => opciones[i]), correct:order.indexOf(correcta)};
+    return {id, category, level:dificultad, recycled:i >= fresh, age:i - fresh, text:pregunta, options:order.map(i => opciones[i]), correct:order.indexOf(correcta)};
   });
+}
+
+// Harder questions are worth more, so adapting the level never punishes a strong player.
+export const points = {1:100, 2:150, 3:200};
+export const autoSeconds = 8;
+
+// The best question for a level: unseen before recycled, then closest difficulty, then a new topic.
+// Recycled questions keep their oldest-first order, so the group sees what it forgot first.
+export function pick(pool, level, lastCategory) {
+  const cost = q => q.recycled ? 1000 + q.age * 100 : Math.abs(q.level - level) * 10 + (q.category === lastCategory ? 1 : 0);
+  let best = 0;
+  for (let i = 1; i < pool.length; i++) if (cost(pool[i]) < cost(pool[best])) best = i;
+  return pool.splice(best, 1)[0];
 }
 
 class Room {
   constructor(code, settings, now) {
     this.now = now;
-    const {online, teams, challenges, categories, length, names} = settings;
-    check([online, teams, challenges].every(flag => typeof flag === 'boolean'), 'Revisa las opciones de juego.');
+    const {online, teams, challenges, categories, length, names, autoNext = false} = settings;
+    check([online, teams, challenges, autoNext].every(flag => typeof flag === 'boolean'), 'Revisa las opciones de juego.');
+    this.autoNext = autoNext;
     check(Array.isArray(categories) && categories.length && categories.every(c => typeof c === 'string' && Object.hasOwn(bank, c)), 'Elige al menos una categoría.');
     this.categories = [...new Set(categories)];
-    const available = this.categories.reduce((sum, c) => sum + bank[c].length, 0);
-    check([5, 10, 15].includes(length) && length <= available, 'Cantidad de preguntas no disponible.');
+    this.available = this.categories.reduce((sum, c) => sum + bank[c].length, 0);
+    check([5, 10, 15].includes(length) && length <= this.available, 'Cantidad de preguntas no disponible.');
     check(Array.isArray(names) && (online ? names.length <= 1 : names.length >= 1 && names.length <= 12), 'Revisa el número de participantes.');
     Object.assign(this, {code, online, teams, challenges, length});
     this.seconds = settings.seconds ?? 0;
@@ -102,27 +119,41 @@ class Room {
     this.game = 0;
     this.sequence = 0;
     this.lastSeen = this.now();
-    for (const name of names) this.add(name, this.host);
+    const chosen = Array.isArray(settings.emojis) ? settings.emojis : [];
+    names.forEach((name, i) => this.add(name, this.host, chosen[i]));
     if (!online) this.start();
   }
 
-  add(input, token) {
+  add(input, token, choice) {
     check(this.phase === 'lobby', 'La partida ya comenzó. Espera a la próxima.');
     check(this.players.length < 24, 'La sala está llena.');
     const name = typeof input === 'string' ? input.trim().normalize().replace(/\s+/g, ' ') : '';
     check(name && name.length <= 20, 'Escribe un nombre de hasta 20 caracteres.');
     check(!this.players.some(p => p.name.toLowerCase() === name.toLowerCase()), 'Ese nombre ya está en uso.');
-    this.players.push({id: ++this.sequence, token, name, score: 0});
+    // Without a choice, give the first emoji nobody uses yet. Repeats are allowed.
+    const emoji = choice ?? emojis.find(e => !this.players.some(p => p.emoji === e)) ?? emojis[this.players.length % emojis.length];
+    check(emojis.includes(emoji), 'Elige un emoji navideño de la lista.');
+    this.players.push({id: ++this.sequence, token, name, emoji, score: 0});
   }
 
+  // Turns: every participant gets `length` questions of their own, asked in rotation.
   start() {
-    check(this.players.length, 'Falta al menos un participante.');
-    this.deck = deal(this.categories, this.length, this.history);
+    const count = this.players.length;
+    check(count, 'Falta al menos un participante.');
+    const needed = this.length * count;
+    check(needed <= this.available, `Faltan preguntas: ${count} participantes con ${this.length} preguntas cada uno necesitan ${needed}. Elige más categorías o menos preguntas.`);
+    // Questions are chosen when each turn starts, to match that participant's level.
+    // A pool three times larger leaves room to find each level; unused questions don't count as seen.
+    this.pool = deal(this.categories, Math.min(this.available, needed * 3), this.history);
+    const order = shuffle(this.players.map(p => p.id));
+    this.deck = Array.from({length: needed}, (_, i) => ({player: order[i % count]}));
     this.dares = shuffle(dares);
     this.matchId = secret();
     this.game++;
     this.round = 0;
-    for (const p of this.players) p.score = 0;
+    this.shown = [];
+    this.lastCategory = null;
+    for (const p of this.players) Object.assign(p, {score:0, hits:0, asked:0, streak:0, best:0, level:1, misses:[]});
     this.ask();
   }
 
@@ -130,8 +161,11 @@ class Room {
     this.phase = 'question';
     this.dare = null;
     for (const p of this.players) Object.assign(p, {answer:null, timedOut:false});
-    const id = this.deck[this.round].id;
-    this.history = [...this.history.filter(previous => previous !== id), id];
+    const question = pick(this.pool, this.turn().level, this.lastCategory);
+    Object.assign(this.deck[this.round], question);
+    this.lastCategory = question.category;
+    this.shown.push(question.id);
+    this.history = [...this.history.filter(previous => previous !== question.id), question.id];
     this.resetClock();
   }
 
@@ -139,61 +173,100 @@ class Room {
     this.deadline = this.seconds ? this.now() + this.seconds * 1000 : null;
   }
 
-  pending() {
-    return this.players.find(p => p.answer === null && !p.timedOut);
+  turn() {
+    return this.players.find(p => p.id === this.deck[this.round].player);
+  }
+
+  // Skip the turns of participants who left the room.
+  upcoming() {
+    const ids = new Set(this.players.map(p => p.id));
+    return this.deck.findIndex((q, i) => i > this.round && ids.has(q.player));
+  }
+
+  advance() {
+    const next = this.upcoming();
+    if (next === -1) {
+      this.phase = 'finished';
+      this.deadline = null;
+    } else {
+      this.round = next;
+      this.ask();
+    }
   }
 
   // Authoritative even if the browser was suspended or a late answer is in flight.
   tick() {
-    if (this.phase !== 'question' || this.deadline === null || this.now() < this.deadline) return;
-    if (this.online) {
-      for (const p of this.players) if (p.answer === null) p.timedOut = true;
-    } else {
-      this.pending().timedOut = true;
-    }
-    if (this.pending()) this.resetClock();
-    else this.reveal();
+    if (this.deadline === null || this.now() < this.deadline) return;
+    if (this.phase === 'question') {
+      this.turn().timedOut = true;
+      this.reveal();
+    } else if (this.phase === 'reveal') this.advance();
+    else return;
     this.revision++;
   }
 
+  // Two hits in a row raise the level; any miss lowers it.
   reveal() {
     this.phase = 'reveal';
-    this.deadline = null;
-    const wrong = [];
-    for (const p of this.players) {
-      if (p.answer === this.deck[this.round].correct) p.score += 100;
-      else if (p.answer !== null) wrong.push(p);
+    this.deadline = this.autoNext ? this.now() + autoSeconds * 1000 : null;
+    const player = this.turn();
+    const q = this.deck[this.round];
+    player.asked++;
+    if (player.answer === q.correct) {
+      player.score += points[q.level];
+      player.hits++;
+      player.streak++;
+      player.best = Math.max(player.best, player.streak);
+      if (player.streak % 2 === 0) player.level = Math.min(3, player.level + 1);
+      return;
     }
-    if (this.challenges && wrong.length) {
-      this.dare = {name: wrong[randomInt(wrong.length)].name, text: this.dares.pop()};
+    player.streak = 0;
+    player.level = Math.max(1, player.level - 1);
+    player.misses.push({category:q.category, text:q.text, correct:q.options[q.correct], answer:player.answer === null ? null : q.options[player.answer]});
+    if (this.challenges && player.answer !== null) {
+      if (!this.dares.length) this.dares = shuffle(dares);
+      this.dare = {name: player.name, text: this.dares.pop()};
     }
   }
 
-  // Never send the deck, other credentials or hidden answers to the browser.
-  view(token) {
+  access(token) {
     const host = token === this.host;
     const me = this.online && this.players.find(p => p.token === token);
     check(host || me, 'Ya no formas parte de esta sala.', 403);
     this.lastSeen = this.now();
-    const {code, online, teams, challenges, length, categories, phase, revision, game, round} = this;
-    const view = {code, online, teams, challenges, length, categories, phase, revision, game, round, host, me: me?.id, matchId:this.matchId,
-      seconds:this.seconds, deadline:this.deadline, serverTime:this.now(),
-      shown:phase === 'lobby' ? [] : this.deck.slice(0,round + 1).map(q => q.id)};
+    return {host, me};
+  }
+
+  // Never send the deck, other credentials or hidden answers to the browser.
+  view(token) {
+    const {host, me} = this.access(token);
+    const {code, online, teams, challenges, autoNext, length, categories, phase, revision, game, round} = this;
+    const view = {code, online, teams, challenges, autoNext, length, categories, phase, revision, game, round, host, me: me?.id, matchId:this.matchId,
+      seconds:this.seconds, autoSeconds, deadline:this.deadline, serverTime:this.now(),
+      shown:phase === 'lobby' ? [] : [...this.shown]};
     view.players = this.players.map(p => ({
-      id: p.id, name: p.name, score: p.score,
+      id: p.id, name: p.name, emoji: p.emoji, score: p.score,
+      hits: p.hits ?? 0, asked: p.asked ?? 0, streak: p.streak ?? 0, best: p.best ?? 0,
       answered: p.answer != null, timedOut: !!p.timedOut,
-      answer: phase === 'reveal' || p === me ? p.answer : undefined
+      answer: phase === 'reveal' || p === me ? p.answer : undefined,
+      // The review of missed questions is only shown once the game is over.
+      misses: phase === 'finished' ? p.misses : undefined
     }));
     if (phase === 'question' || phase === 'reveal') {
-      const {correct, ...question} = this.deck[round];
+      const {correct, player, recycled, age, ...question} = this.deck[round];
       view.question = question;
+      const next = this.upcoming();
+      // turnRound counts this participant's own questions, from 1 to length.
+      Object.assign(view, {turn: player, next: next === -1 ? null : this.deck[next].player, last: next === -1,
+        turnRound: this.deck.slice(0, round + 1).filter(q => q.player === player).length});
       if (phase === 'reveal') Object.assign(view, {correct, dare: this.dare});
     }
     return view;
   }
 
   act({action, token, game, round, answer, id}) {
-    const {host, me} = this.view(token);
+    const {host, me: self} = this.access(token);
+    const me = self?.id;
     const inLobby = this.phase === 'lobby';
     const asking = this.phase === 'question';
     check(host || ['leave', 'answer'].includes(action), 'Solo el anfitrión puede hacerlo.', 403);
@@ -205,12 +278,12 @@ class Room {
         break;
       case 'answer': {
         check(asking, 'Esta pregunta ya terminó.');
-        const player = this.online ? this.players.find(p => p.id === me) : this.pending();
-        check(player && player.id === id && player.answer === null, 'No es tu turno o ya respondiste.');
+        // Online only the participant whose turn it is answers; on one screen the host enters it.
+        const player = this.turn();
+        check(player && player.id === id && (!this.online || id === me) && player.answer === null, 'No es tu turno o ya respondiste.');
         check(Number.isInteger(answer) && answer >= 0 && answer < 4, 'Opción no válida.');
         player.answer = answer;
-        if (!this.pending()) this.reveal();
-        else if (!this.online) this.resetClock();
+        this.reveal();
         break;
       }
       case 'reveal':
@@ -219,17 +292,13 @@ class Room {
         break;
       case 'next':
         check(this.phase === 'reveal', 'Todavía hay respuestas pendientes.');
-        if (this.round === this.length - 1) this.phase = 'finished';
-        else {
-          this.round++;
-          this.ask();
-        }
+        this.advance();
         break;
       case 'again':
         check(this.phase === 'finished', 'La partida sigue en curso.');
         if (this.online) {
           this.phase = 'lobby';
-          for (const p of this.players) Object.assign(p, {score: 0, answer: null, timedOut:false});
+          for (const p of this.players) Object.assign(p, {score:0, hits:0, asked:0, streak:0, best:0, misses:[], answer:null, timedOut:false});
         } else this.start();
         break;
       case 'remove':
@@ -239,9 +308,10 @@ class Room {
       case 'leave':
         if (host) this.phase = 'closed';
         else if (this.phase !== 'finished') {
+          const hadTurn = !inLobby && this.deck[this.round].player === me;
           this.players = this.players.filter(p => p.id !== me);
           if (!this.players.length) { this.phase = 'lobby'; this.deadline = null; }
-          else if (asking && this.players.every(p => p.answer !== null)) this.reveal();
+          else if (hadTurn) this.advance();
         } else {
           // Keep the final standings intact, but don't count leavers in a rematch.
           this.players.find(p => p.id === me).left = true;
@@ -272,12 +342,17 @@ export function createService(now = Date.now) {
     if (action === 'join') {
       check(room.online, 'Esta partida se juega en una sola pantalla.');
       const key = secret();
-      room.add(body.name, key);
+      room.add(body.name, key, body.emoji);
       room.history = mergeHistory(room.history, body.history);
       room.revision++;
       return {token: key, ...room.view(key)};
     }
     room.tick();
+    // Polling with an up-to-date revision only needs the clock, not the whole view again.
+    if (action === 'state' && body.revision === room.revision) {
+      room.access(token);
+      return {revision: room.revision, deadline: room.deadline, serverTime: room.now(), unchanged: true};
+    }
     if (action !== 'state') room.act(body);
     if (action === 'leave') {
       if (room.phase === 'closed') rooms.delete(code);
@@ -286,8 +361,10 @@ export function createService(now = Date.now) {
     return room.view(token);
   }
   function expire(now = Date.now()) {
+    // A waiting room's host polls every second, so 30 idle minutes means it was abandoned (or spammed).
     for (const [code, room] of rooms) {
-      if (now - room.lastSeen > 6 * 3600000) rooms.delete(code);
+      const idle = now - room.lastSeen;
+      if (idle > 6 * 3600000 || (room.phase === 'lobby' && idle > 30 * 60000)) rooms.delete(code);
     }
   }
   return {request, expire};

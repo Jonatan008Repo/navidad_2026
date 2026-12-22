@@ -9,7 +9,8 @@
 				"A Galilea",
 				"A Belén"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 2,
@@ -20,7 +21,8 @@
 				"Cantan",
 				"Beben"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 3,
@@ -31,7 +33,8 @@
 				"Los pastores",
 				"Los reyes"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 4,
@@ -42,7 +45,8 @@
 				"Aplaude",
 				"Sonríe"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 5,
@@ -53,7 +57,8 @@
 				"Cometa",
 				"Rodolfo"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 6,
@@ -64,7 +69,8 @@
 				"Hombres G",
 				"Mecano"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 7,
@@ -75,7 +81,8 @@
 				"Agua",
 				"Comida"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 8,
@@ -86,7 +93,8 @@
 				"Pastor",
 				"Alfarero"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 9,
@@ -97,7 +105,8 @@
 				"Un mendigo",
 				"Un recaudador"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 10,
@@ -108,7 +117,8 @@
 				"Pégale",
 				"Ándale"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 11,
@@ -119,7 +129,8 @@
 				"La vista",
 				"El ritmo"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 12,
@@ -130,7 +141,8 @@
 				"Ya viene la vieja",
 				"Campanas de Belén"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 13,
@@ -141,7 +153,8 @@
 				"Niños Cantores de Morelia",
 				"Coro Infantil Venezolano"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 14,
@@ -152,7 +165,8 @@
 				"Miel",
 				"Pan"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 15,
@@ -163,7 +177,8 @@
 				"La ventana",
 				"La puerta"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 16,
@@ -174,7 +189,8 @@
 				"Plata fina",
 				"Oro fino"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 17,
@@ -185,7 +201,8 @@
 				"Rosal",
 				"Laurel"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 18,
@@ -196,7 +213,8 @@
 				"Una guitarra",
 				"Un arpa"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 19,
@@ -207,7 +225,8 @@
 				"El sol de la tarde",
 				"Un lucerito mañanero"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 20,
@@ -218,7 +237,8 @@
 				"Que se apure",
 				"Que descanse"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 21,
@@ -229,7 +249,8 @@
 				"Joan Sebastian",
 				"Pepe Aguilar"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 22,
@@ -240,7 +261,8 @@
 				"Nostalgia",
 				"Celos"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 23,
@@ -251,7 +273,8 @@
 				"Cristian Castro",
 				"Luis Miguel"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 24,
@@ -262,7 +285,8 @@
 				"Bolero",
 				"Jazz"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 25,
@@ -273,7 +297,8 @@
 				"1990",
 				"2012"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 26,
@@ -284,7 +309,8 @@
 				"El rey",
 				"Ella"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 27,
@@ -295,7 +321,8 @@
 				"Los Bukis",
 				"Los Yonic's"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 28,
@@ -306,7 +333,8 @@
 				"Eterna Navidad",
 				"Noche de estrellas"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 29,
@@ -317,7 +345,8 @@
 				"Ven a cantar",
 				"Un año más"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 30,
@@ -328,7 +357,8 @@
 				"Villa Rica, un pueblo de España",
 				"Vino, la bebida de las fiestas"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 31,
@@ -339,7 +369,8 @@
 				"Elvis Presley",
 				"Frank Sinatra"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 32,
@@ -350,7 +381,8 @@
 				"Un próspero año y felicidad",
 				"Unión en la familia"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 33,
@@ -361,7 +393,8 @@
 				"Español y portugués",
 				"Inglés y francés"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 34,
@@ -372,7 +405,8 @@
 				"Duerme",
 				"Canta"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 35,
@@ -383,7 +417,8 @@
 				"Palito Ortega",
 				"Sandro"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 36,
@@ -394,7 +429,8 @@
 				"El portal de Belén",
 				"Ya viene la vieja"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 37,
@@ -405,7 +441,8 @@
 				"Cerrarán el portal",
 				"Se perderán"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 38,
@@ -416,7 +453,8 @@
 				"Gaita zuliana",
 				"Joropo"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 39,
@@ -427,7 +465,8 @@
 				"Se burlaban de él",
 				"Le tenían miedo"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 40,
@@ -438,7 +477,8 @@
 				"Guiar el trineo",
 				"Alumbrar la fábrica de juguetes"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 41,
@@ -449,7 +489,8 @@
 				"El año viejo",
 				"A la nanita nana"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 42,
@@ -460,7 +501,8 @@
 				"Noche de paz",
 				"Blanca Navidad"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 43,
@@ -471,7 +513,8 @@
 				"Vamos, pastores",
 				"Dale, dale"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 44,
@@ -482,7 +525,8 @@
 				"Timbales",
 				"Cascabeles"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 45,
@@ -493,7 +537,8 @@
 				"Porque busca dormirlo",
 				"Porque se canta en procesión"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 46,
@@ -504,7 +549,8 @@
 				"Cuba",
 				"Venezuela"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 47,
@@ -515,7 +561,8 @@
 				"Pedro Vargas",
 				"Tony Camargo"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 48,
@@ -526,7 +573,8 @@
 				"Un año más",
 				"El año viejo"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 49,
@@ -537,7 +585,8 @@
 				"Un caballo pinto",
 				"Un gallo fino"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 50,
@@ -548,7 +597,8 @@
 				"Saxofón",
 				"Clarinete"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 51,
@@ -559,7 +609,8 @@
 				"Conjunto norteño",
 				"Estudiantina"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 52,
@@ -570,7 +621,8 @@
 				"Vihuela mexicana",
 				"Jarana"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 53,
@@ -581,7 +633,8 @@
 				"Bajo sexto",
 				"Tololoche"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 54,
@@ -592,7 +645,8 @@
 				"Triángulo",
 				"Pandero"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 55,
@@ -603,7 +657,8 @@
 				"Los ángeles",
 				"Los posaderos"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 56,
@@ -614,7 +669,8 @@
 				"Preludio",
 				"Estrofa"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 57,
@@ -625,7 +681,8 @@
 				"En falsete",
 				"A capela"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 58,
@@ -636,7 +693,8 @@
 				"A los pastores de Belén",
 				"A los Reyes Magos"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 59,
@@ -647,7 +705,8 @@
 				"Un camello",
 				"Una oveja"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 60,
@@ -658,7 +717,8 @@
 				"Le comen el turrón",
 				"Le esconden las sandalias"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		}
 	],
 	"Películas": [
@@ -671,7 +731,8 @@
 				"Se escapa para no viajar",
 				"Pierde el autobús al aeropuerto"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 62,
@@ -682,7 +743,8 @@
 				"Azul",
 				"Rojo"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 63,
@@ -693,7 +755,8 @@
 				"Stop motion",
 				"Acción real"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 64,
@@ -704,7 +767,8 @@
 				"Rocky",
 				"Bruno"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 65,
@@ -715,7 +779,8 @@
 				"Adam Sandler",
 				"Will Ferrell"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 66,
@@ -726,7 +791,8 @@
 				"Cartero",
 				"Maestro"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 67,
@@ -737,7 +803,8 @@
 				"Robo Max",
 				"Capitán Cohete"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 68,
@@ -748,7 +815,8 @@
 				"La estación de tren",
 				"El aeropuerto"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 69,
@@ -759,7 +827,8 @@
 				"Pascua",
 				"Día de Acción de Gracias"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 70,
@@ -770,7 +839,8 @@
 				"Robin Williams",
 				"Jim Carrey"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 71,
@@ -781,7 +851,8 @@
 				"Un muñeco de nieve",
 				"Un cascabel"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 72,
@@ -792,7 +863,8 @@
 				"Kurt Russell",
 				"Bill Murray"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 73,
@@ -803,7 +875,8 @@
 				"Emilio Fernández",
 				"Ismael Rodríguez"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 74,
@@ -814,7 +887,8 @@
 				"Pancho",
 				"Pitch"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 75,
@@ -825,7 +899,8 @@
 				"Morgana",
 				"Houdini"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 76,
@@ -836,7 +911,8 @@
 				"Una pelota",
 				"Una muñeca"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 77,
@@ -847,7 +923,8 @@
 				"En el Polo Norte",
 				"En una montaña nevada"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 78,
@@ -858,7 +935,8 @@
 				"Fernando Soler",
 				"Joaquín Pardavé"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 79,
@@ -869,7 +947,8 @@
 				"Mauricio Ochmann",
 				"Adal Ramones"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 80,
@@ -880,7 +959,8 @@
 				"Solo un día",
 				"Todo el resto del año"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 81,
@@ -891,7 +971,8 @@
 				"Su graduación",
 				"Su boda"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 82,
@@ -902,7 +983,8 @@
 				"Ana Brenda Contreras",
 				"Martha Higareda"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 83,
@@ -913,7 +995,8 @@
 				"Héctor Suárez",
 				"Damián Alcázar"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 84,
@@ -924,7 +1007,8 @@
 				"Un incendio forestal",
 				"Una sequía"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 85,
@@ -935,7 +1019,8 @@
 				"1992",
 				"1959"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 86,
@@ -946,7 +1031,8 @@
 				"El infierno",
 				"Matando Cabos"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 87,
@@ -957,7 +1043,8 @@
 				"El ángel Gabriel",
 				"San José"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 88,
@@ -968,7 +1055,8 @@
 				"Silverio Palacios",
 				"Joaquín Cosío"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 89,
@@ -979,7 +1067,8 @@
 				"Gaz Alazraki",
 				"Luis Estrada"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 90,
@@ -990,7 +1079,8 @@
 				"Jaime Camil",
 				"Eugenio Derbez"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 91,
@@ -1001,7 +1091,8 @@
 				"Clara",
 				"Cindy Lou"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 92,
@@ -1012,7 +1103,8 @@
 				"La panza",
 				"Las orejas"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 93,
@@ -1023,7 +1115,8 @@
 				"De duende",
 				"De reno"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 94,
@@ -1034,7 +1127,8 @@
 				"Cantan juntos",
 				"Cancelan la fiesta"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 95,
@@ -1045,7 +1139,8 @@
 				"Macaulay Culkin",
 				"Elijah Wood"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 96,
@@ -1056,7 +1151,8 @@
 				"Griswold",
 				"McCallister"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 97,
@@ -1067,7 +1163,8 @@
 				"Huyen por el drenaje",
 				"Roban en días de lluvia"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 98,
@@ -1078,7 +1175,8 @@
 				"Un escorpión",
 				"Una rata"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 99,
@@ -1089,7 +1187,8 @@
 				"Vecinos disfrazados",
 				"Maniquíes y recortes de cartón"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 100,
@@ -1100,7 +1199,8 @@
 				"Espuma de afeitar",
 				"Pasta de dientes"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 101,
@@ -1111,7 +1211,8 @@
 				"Palomas",
 				"Patos"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 102,
@@ -1122,7 +1223,8 @@
 				"Tórtolas",
 				"Ángeles"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 103,
@@ -1133,7 +1235,8 @@
 				"Los colecciona",
 				"Los rompe"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 104,
@@ -1144,7 +1247,8 @@
 				"Ponche de frutas",
 				"Café"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 105,
@@ -1155,7 +1259,8 @@
 				"Porque está muy lejos",
 				"Porque está roto"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 106,
@@ -1166,7 +1271,8 @@
 				"Robin Williams",
 				"Tom Hanks"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 107,
@@ -1177,7 +1283,8 @@
 				"Velas",
 				"Relojes"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 108,
@@ -1188,7 +1295,8 @@
 				"Dibujos",
 				"Galletas"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 109,
@@ -1199,7 +1307,8 @@
 				"Maestra",
 				"Costurera"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 110,
@@ -1210,7 +1319,8 @@
 				"Un ser humano",
 				"Un hada"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 111,
@@ -1221,7 +1331,8 @@
 				"Jarabe de maple",
 				"Cajeta"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 112,
@@ -1232,7 +1343,8 @@
 				"A su papá biológico",
 				"A su abuela"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 113,
@@ -1243,7 +1355,8 @@
 				"Emily",
 				"Victoria"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 114,
@@ -1254,7 +1367,8 @@
 				"Un murciélago",
 				"Un perro"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 115,
@@ -1265,7 +1379,8 @@
 				"Un corazón",
 				"Un huevo"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 116,
@@ -1276,7 +1391,8 @@
 				"Arnold Schwarzenegger",
 				"Bruce Willis"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 117,
@@ -1287,7 +1403,8 @@
 				"Se convierte en Santa",
 				"Pierde la memoria"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 118,
@@ -1298,7 +1415,8 @@
 				"Tim Allen",
 				"Will Ferrell"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 119,
@@ -1309,7 +1427,8 @@
 				"Tres regalos",
 				"Tres pecados"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 120,
@@ -1320,7 +1439,8 @@
 				"Pinocho",
 				"Jengibre"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		}
 	],
 	"Biblia": [
@@ -1333,7 +1453,8 @@
 				"Nazaret",
 				"Belén"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 122,
@@ -1344,7 +1465,8 @@
 				"Uriel",
 				"Miguel"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 123,
@@ -1355,7 +1477,8 @@
 				"En un pesebre",
 				"En una cuna de madera"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 124,
@@ -1366,7 +1489,8 @@
 				"Una nube de fuego",
 				"Una estrella"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 125,
@@ -1377,7 +1501,8 @@
 				"Incienso",
 				"Oro"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 126,
@@ -1388,7 +1513,8 @@
 				"Los pastores",
 				"Los soldados"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 127,
@@ -1399,7 +1525,8 @@
 				"Italia",
 				"Egipto"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 128,
@@ -1410,7 +1537,8 @@
 				"Herodes",
 				"Salomón"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 129,
@@ -1421,7 +1549,8 @@
 				"Por una boda familiar",
 				"Por un censo"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 130,
@@ -1432,7 +1561,8 @@
 				"Jericó",
 				"Betania"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 131,
@@ -1443,7 +1573,8 @@
 				"Doce",
 				"Dos"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 132,
@@ -1454,7 +1585,8 @@
 				"Augusto",
 				"Tiberio"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 133,
@@ -1465,7 +1597,8 @@
 				"Mateo y Lucas",
 				"Marcos y Juan"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 134,
@@ -1476,7 +1609,8 @@
 				"Andrés",
 				"José"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 135,
@@ -1487,7 +1621,8 @@
 				"Por un pastor",
 				"Por un mensajero del rey"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 136,
@@ -1498,7 +1633,8 @@
 				"Juan",
 				"Marcos"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 137,
@@ -1509,7 +1645,8 @@
 				"Galilea",
 				"Judea"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 138,
@@ -1520,7 +1657,8 @@
 				"Eran hermanas gemelas",
 				"Eran vecinas sin parentesco"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 139,
@@ -1531,7 +1669,8 @@
 				"José",
 				"Santiago"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 140,
@@ -1542,7 +1681,8 @@
 				"Pescador",
 				"Alfarero"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 141,
@@ -1553,7 +1693,8 @@
 				"En una montaña",
 				"En una barca"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 142,
@@ -1564,7 +1705,8 @@
 				"Frutas",
 				"Plata"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 143,
@@ -1575,7 +1717,8 @@
 				"Se volvió invisible",
 				"Se quedó sin poder hablar"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 144,
@@ -1586,7 +1729,8 @@
 				"Juan",
 				"José"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 145,
@@ -1597,7 +1741,8 @@
 				"Una vasija",
 				"Una tablilla"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 146,
@@ -1608,7 +1753,8 @@
 				"Tres",
 				"Dos"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 147,
@@ -1619,7 +1765,8 @@
 				"A Rut",
 				"A Isabel"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 148,
@@ -1630,7 +1777,8 @@
 				"Comenzó a hablar",
 				"Cantó"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 149,
@@ -1641,7 +1789,8 @@
 				"Un día",
 				"Diez meses"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 150,
@@ -1652,7 +1801,8 @@
 				"Magníficat",
 				"Gloria"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 151,
@@ -1663,7 +1813,8 @@
 				"David",
 				"Herodes"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 152,
@@ -1674,7 +1825,8 @@
 				"Jesús",
 				"Isaac"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 153,
@@ -1685,7 +1837,8 @@
 				"Duraría mil años",
 				"Duraría cuarenta años"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 154,
@@ -1696,7 +1849,8 @@
 				"Dios con nosotros",
 				"Ciudad de paz"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 155,
@@ -1707,7 +1861,8 @@
 				"Porque era el nombre del abuelo",
 				"Porque lo pidió Herodes"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 156,
@@ -1718,7 +1873,8 @@
 				"Casarse de inmediato",
 				"Denunciarla ante los sacerdotes"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 157,
@@ -1729,7 +1885,8 @@
 				"Tejedor",
 				"Pescador"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 158,
@@ -1740,7 +1897,8 @@
 				"Galilea",
 				"Judea"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 159,
@@ -1751,7 +1909,8 @@
 				"Ciudad de Salomón",
 				"Ciudad de David"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 160,
@@ -1762,7 +1921,8 @@
 				"Lo mandó un pastor",
 				"Era una costumbre del censo"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 161,
@@ -1773,7 +1933,8 @@
 				"Una túnica de lino",
 				"Un manto de lana"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 162,
@@ -1784,7 +1945,8 @@
 				"A media tarde",
 				"De noche"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 163,
@@ -1795,7 +1957,8 @@
 				"Sueño",
 				"Alegría"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 164,
@@ -1806,7 +1969,8 @@
 				"Profeta",
 				"Salvador"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 165,
@@ -1817,7 +1981,8 @@
 				"Los escribas de Herodes",
 				"Los magos de Oriente"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 166,
@@ -1828,7 +1993,8 @@
 				"Poder",
 				"Abundancia"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 167,
@@ -1839,7 +2005,8 @@
 				"Se quedaron a vivir en Belén",
 				"Contaron lo que les habían anunciado"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 168,
@@ -1850,7 +2017,8 @@
 				"En el templo",
 				"En su corazón"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 169,
@@ -1861,7 +2029,8 @@
 				"Al octavo día",
 				"Al día treinta"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 170,
@@ -1872,7 +2041,8 @@
 				"Jerusalén",
 				"Jericó"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 171,
@@ -1883,7 +2053,8 @@
 				"Patos o gansos",
 				"Gallinas o pavos"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 172,
@@ -1894,7 +2065,8 @@
 				"Tomás",
 				"Mateo"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 173,
@@ -1905,7 +2077,8 @@
 				"Ana",
 				"Marta"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 174,
@@ -1916,7 +2089,8 @@
 				"Del sur de Italia",
 				"De las islas del oeste"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 175,
@@ -1927,7 +2101,8 @@
 				"Damasco",
 				"Nazaret"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 176,
@@ -1938,7 +2113,8 @@
 				"Emperador romano",
 				"Príncipe de Egipto"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 177,
@@ -1949,7 +2125,8 @@
 				"A los principales sacerdotes y escribas",
 				"A los pastores"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 178,
@@ -1960,7 +2137,8 @@
 				"Una cueva",
 				"Un establo"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 179,
@@ -1971,7 +2149,8 @@
 				"Se perdió la estrella",
 				"Un sueño les advirtió que no volvieran con Herodes"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 180,
@@ -1982,7 +2161,8 @@
 				"Jericó",
 				"Belén"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		}
 	],
 	"Historia": [
@@ -1995,7 +2175,8 @@
 				"Xochipilli",
 				"Cuetlaxóchitl"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 182,
@@ -2006,7 +2187,8 @@
 				"Metepec",
 				"Ixtapan de la Sal"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 183,
@@ -2017,7 +2199,8 @@
 				"Agustinos",
 				"Jesuitas"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 184,
@@ -2028,7 +2211,8 @@
 				"China",
 				"Japón"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 185,
@@ -2039,7 +2223,8 @@
 				"Junípero Serra",
 				"Diego de Soria"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 186,
@@ -2050,7 +2235,8 @@
 				"Pío V",
 				"Clemente VIII"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 187,
@@ -2061,7 +2247,8 @@
 				"Nueva España",
 				"Río de la Plata"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 188,
@@ -2072,7 +2259,8 @@
 				"En la casa del virrey",
 				"En el atrio del convento"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 189,
@@ -2083,7 +2271,8 @@
 				"Celebrar las cosechas",
 				"Recaudar limosnas"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 190,
@@ -2094,7 +2283,8 @@
 				"Los diablos",
 				"Los reyes"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 191,
@@ -2105,7 +2295,8 @@
 				"Purépecha",
 				"Náhuatl"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 192,
@@ -2116,7 +2307,8 @@
 				"Sor Juana Inés de la Cruz",
 				"Josefa Ortiz"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 193,
@@ -2127,7 +2319,8 @@
 				"Siglo XVIII",
 				"Siglo XVII"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 194,
@@ -2138,7 +2331,8 @@
 				"Solo durante la Cuaresma",
 				"En otras fiestas religiosas"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 195,
@@ -2149,7 +2343,8 @@
 				"Puebla",
 				"Morelia"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 196,
@@ -2160,7 +2355,8 @@
 				"Hernando Franco",
 				"Manuel de Sumaya"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 197,
@@ -2171,7 +2367,8 @@
 				"Tláloc",
 				"Xipe Tótec"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 198,
@@ -2182,7 +2379,8 @@
 				"Flor de invierno",
 				"Levantamiento de banderas"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 199,
@@ -2193,7 +2391,8 @@
 				"Hojalata",
 				"Vidrio"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 200,
@@ -2204,7 +2403,8 @@
 				"Los días de la semana",
 				"Las notas musicales"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 201,
@@ -2215,7 +2415,8 @@
 				"La riqueza",
 				"La fama"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 202,
@@ -2226,7 +2427,8 @@
 				"Las limosnas del templo",
 				"Los frutos del año que termina"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 203,
@@ -2237,7 +2439,8 @@
 				"Tepotzotlán",
 				"El Oro"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 204,
@@ -2248,7 +2451,8 @@
 				"Agustín y Ana María",
 				"Fernando e Isabel"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 205,
@@ -2259,7 +2463,8 @@
 				"San Miguel",
 				"San Juan de Ulúa"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 206,
@@ -2270,7 +2475,8 @@
 				"Década de 1950",
 				"Década de 1860"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 207,
@@ -2281,7 +2487,8 @@
 				"Ignacio Manuel Altamirano",
 				"Juan Rulfo"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 208,
@@ -2292,7 +2499,8 @@
 				"Relojero",
 				"Músico"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 209,
@@ -2303,7 +2511,8 @@
 				"1871",
 				"1945"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 210,
@@ -2314,7 +2523,8 @@
 				"Rufino Tamayo",
 				"Diego Rivera"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 211,
@@ -2325,7 +2535,8 @@
 				"José Clemente Orozco",
 				"Manuel Álvarez Bravo"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 212,
@@ -2336,7 +2547,8 @@
 				"31",
 				"28"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 213,
@@ -2347,7 +2559,8 @@
 				"1810",
 				"1968"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 214,
@@ -2358,7 +2571,8 @@
 				"El mercado de flores",
 				"La venta de pan de yema"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 215,
@@ -2369,7 +2583,8 @@
 				"Manuel Tolsá",
 				"Juan O’Gorman"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 216,
@@ -2380,7 +2595,8 @@
 				"La construcción de barcos",
 				"El cultivo de henequén"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 217,
@@ -2391,7 +2607,8 @@
 				"Chignahuapan",
 				"Cuetzalan"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 218,
@@ -2402,7 +2619,8 @@
 				"Diamantina",
 				"Nitrato de plata"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 219,
@@ -2413,7 +2631,8 @@
 				"Xochimilco",
 				"Coyoacán"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 220,
@@ -2424,7 +2643,8 @@
 				"Fundir metales",
 				"Hacer sal"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 221,
@@ -2435,7 +2655,8 @@
 				"Abraham Lincoln",
 				"Joel Roberts Poinsett"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 222,
@@ -2446,7 +2667,8 @@
 				"21 de marzo",
 				"10 de mayo"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 223,
@@ -2457,7 +2679,8 @@
 				"Cerro de la Bufa",
 				"Cerro de la Silla"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 224,
@@ -2468,7 +2691,8 @@
 				"Juan Diego",
 				"Miguel Hidalgo"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 225,
@@ -2479,7 +2703,8 @@
 				"Nochebuenas",
 				"Orquídeas"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 226,
@@ -2490,7 +2715,8 @@
 				"Sombrero",
 				"Tilma"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 227,
@@ -2501,7 +2727,8 @@
 				"Ley Federal del Trabajo",
 				"Código de Comercio"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 228,
@@ -2512,7 +2739,8 @@
 				"2000",
 				"1810"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 229,
@@ -2523,7 +2751,8 @@
 				"130",
 				"27"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 230,
@@ -2534,7 +2763,8 @@
 				"24 de diciembre",
 				"12 de diciembre"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 231,
@@ -2545,7 +2775,8 @@
 				"6 de enero",
 				"20 de diciembre"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 232,
@@ -2556,7 +2787,8 @@
 				"Radio Centro",
 				"Radio Mil"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 233,
@@ -2567,7 +2799,8 @@
 				"Casa de Moneda",
 				"Lotería Nacional"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 234,
@@ -2578,7 +2811,8 @@
 				"Palacio Postal",
 				"Palacio de Minería"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 235,
@@ -2589,7 +2823,8 @@
 				"Secretaría de Turismo",
 				"Lotería Nacional"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 236,
@@ -2600,7 +2835,8 @@
 				"Niños Héroes",
 				"Pregoneros del Pino"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 237,
@@ -2611,7 +2847,8 @@
 				"El Oro",
 				"Tepotzotlán"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 238,
@@ -2622,7 +2859,8 @@
 				"Jesuitas",
 				"Dominicos"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 239,
@@ -2633,7 +2871,8 @@
 				"Trigo",
 				"Avena"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 240,
@@ -2644,7 +2883,8 @@
 				"Caña de azúcar",
 				"Chile"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		}
 	],
 	"Tradiciones": [
@@ -2657,7 +2897,8 @@
 				"Nochebuena",
 				"Día de los Inocentes"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 242,
@@ -2668,7 +2909,8 @@
 				"Doce",
 				"Siete"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 243,
@@ -2679,7 +2921,8 @@
 				"1 de enero",
 				"6 de enero"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 244,
@@ -2690,7 +2933,8 @@
 				"Un farol",
 				"Una piñata"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 245,
@@ -2701,7 +2945,8 @@
 				"Siete",
 				"Ocho"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 246,
@@ -2712,7 +2957,8 @@
 				"Una fogata",
 				"Una vela"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 247,
@@ -2723,7 +2969,8 @@
 				"Misa de Ramos",
 				"Misa del Gallo"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 248,
@@ -2734,7 +2981,8 @@
 				"Renos",
 				"Osos polares"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 249,
@@ -2745,7 +2993,8 @@
 				"16 de diciembre",
 				"12 de diciembre"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 250,
@@ -2756,7 +3005,8 @@
 				"6 de enero",
 				"24 de diciembre"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 251,
@@ -2767,7 +3017,8 @@
 				"El de Noé en el arca",
 				"El de Jonás por mar"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 252,
@@ -2778,7 +3029,8 @@
 				"La novena del Espíritu Santo",
 				"El ángelus"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 253,
@@ -2789,7 +3041,8 @@
 				"Al cortar la rosca",
 				"Al dar el primer golpe a la piñata"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 254,
@@ -2800,7 +3053,8 @@
 				"Velitas",
 				"Faroles de papel"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 255,
@@ -2811,7 +3065,8 @@
 				"Papel picado",
 				"Papel encerado"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 256,
@@ -2822,7 +3077,8 @@
 				"Papel fotográfico",
 				"Papel milimétrico"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 257,
@@ -2833,7 +3089,8 @@
 				"Corazón",
 				"Cubo"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 258,
@@ -2844,7 +3101,8 @@
 				"Una escalera",
 				"Una cuerda"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 259,
@@ -2855,7 +3113,8 @@
 				"Un sombrero",
 				"Un guante"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 260,
@@ -2866,7 +3125,8 @@
 				"Dar unas vueltas",
 				"Escribir una carta"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 261,
@@ -2877,7 +3137,8 @@
 				"Semillas para sembrar",
 				"Sal y pimienta"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 262,
@@ -2888,7 +3149,8 @@
 				"Colación",
 				"Cajeta"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 263,
@@ -2899,7 +3161,8 @@
 				"Un juego de cartas",
 				"Una receta de ponche"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 264,
@@ -2910,7 +3173,8 @@
 				"Maratón Guadalupe-Reyes",
 				"Semana Mayor"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 265,
@@ -2921,7 +3185,8 @@
 				"6",
 				"12"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 266,
@@ -2932,7 +3197,8 @@
 				"Tamales",
 				"Pan de muerto"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 267,
@@ -2943,7 +3209,8 @@
 				"Las mañanitas",
 				"La cucaracha"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 268,
@@ -2954,7 +3221,8 @@
 				"Cempasúchil",
 				"Nochebuena"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 269,
@@ -2965,7 +3233,8 @@
 				"Raíces",
 				"Semillas"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 270,
@@ -2976,7 +3245,8 @@
 				"Amarillo",
 				"Negro"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 271,
@@ -2987,7 +3257,8 @@
 				"Una guía recta",
 				"Una corona"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 272,
@@ -2998,7 +3269,8 @@
 				"Nacimiento",
 				"Altar de muertos"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 273,
@@ -3009,7 +3281,8 @@
 				"La estrella",
 				"Los Reyes Magos"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 274,
@@ -3020,7 +3293,8 @@
 				"Una luna",
 				"Un sol"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 275,
@@ -3031,7 +3305,8 @@
 				"Los mariachis",
 				"Los charros"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 276,
@@ -3042,7 +3317,8 @@
 				"Reno y oso",
 				"Buey y burro"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 277,
@@ -3053,7 +3329,8 @@
 				"Tapete de aserrín",
 				"Aldea navideña"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 278,
@@ -3064,7 +3341,8 @@
 				"Pastorela",
 				"Zarzuela de mayo"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 279,
@@ -3075,7 +3353,8 @@
 				"El pregonero",
 				"Poncio Pilato"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 280,
@@ -3086,7 +3365,8 @@
 				"Día de la Bandera",
 				"Día de la Madre"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 281,
@@ -3097,7 +3377,8 @@
 				"Inocente palomita",
 				"Salud y buen provecho"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 282,
@@ -3108,7 +3389,8 @@
 				"Por la edad del árbol",
 				"Por estatura"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 283,
@@ -3119,7 +3401,8 @@
 				"Tornaboda",
 				"Comida corrida"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 284,
@@ -3130,7 +3413,8 @@
 				"Velas de Adviento",
 				"Luces de Bengala"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 285,
@@ -3141,7 +3425,8 @@
 				"Sembrarlas a medianoche",
 				"Pedir deseos al ritmo de las campanadas"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 286,
@@ -3152,7 +3437,8 @@
 				"Una guitarra",
 				"Un florero"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 287,
@@ -3163,7 +3449,8 @@
 				"Viajes",
 				"Buena memoria"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 288,
@@ -3174,7 +3461,8 @@
 				"Lluvia",
 				"Prosperidad"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 289,
@@ -3185,7 +3473,8 @@
 				"Habas de cacao",
 				"Lentejas"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 290,
@@ -3196,7 +3485,8 @@
 				"Un peregrino",
 				"Un pastor"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 291,
@@ -3207,7 +3497,8 @@
 				"Pintar huevos",
 				"Lanzar globos de agua"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 292,
@@ -3218,7 +3509,8 @@
 				"Una medalla militar",
 				"Un aguinaldo"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 293,
@@ -3229,7 +3521,8 @@
 				"Chihuahua",
 				"Querétaro"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 294,
@@ -3240,7 +3533,8 @@
 				"Bugambilia",
 				"Jacaranda"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 295,
@@ -3251,7 +3545,8 @@
 				"Cera de abeja",
 				"Barro negro"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 296,
@@ -3262,7 +3557,8 @@
 				"Izúcar de Matamoros",
 				"Acatlán"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 297,
@@ -3273,7 +3569,8 @@
 				"La Cineteca Nacional",
 				"La Marquesa"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 298,
@@ -3284,7 +3581,8 @@
 				"Un zapato",
 				"Una sombrilla"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 299,
@@ -3295,7 +3593,8 @@
 				"El desfile de primavera",
 				"La cena de Independencia"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 300,
@@ -3306,7 +3605,8 @@
 				"6 de diciembre",
 				"28 de diciembre"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		}
 	],
 	"Sabores": [
@@ -3319,7 +3619,8 @@
 				"Un botón",
 				"Una campanita"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 302,
@@ -3330,7 +3631,8 @@
 				"Agua de jamaica",
 				"Ponche navideño"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 303,
@@ -3341,7 +3643,8 @@
 				"A la vizcaína",
 				"Al pil pil"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 304,
@@ -3352,7 +3655,8 @@
 				"Codorniz",
 				"Pavo"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 305,
@@ -3363,7 +3667,8 @@
 				"Tejocote",
 				"Papaya"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 306,
@@ -3374,7 +3679,8 @@
 				"Botella",
 				"Jarrito de barro"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 307,
@@ -3385,7 +3691,8 @@
 				"Aguacate",
 				"Coco"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 308,
@@ -3396,7 +3703,8 @@
 				"Caña de azúcar",
 				"Zanahoria"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 309,
@@ -3407,7 +3715,8 @@
 				"Barra",
 				"Esfera"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 310,
@@ -3418,7 +3727,8 @@
 				"Pimienta negra",
 				"Comino"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 311,
@@ -3429,7 +3739,8 @@
 				"Manzanilla",
 				"Azahar"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 312,
@@ -3440,7 +3751,8 @@
 				"Chicozapote",
 				"Aguacate"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 313,
@@ -3451,7 +3763,8 @@
 				"Pera en almíbar",
 				"Higo verde"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 314,
@@ -3462,7 +3775,8 @@
 				"Que se sirve con tenedor",
 				"Que lleva un poco de alcohol"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 315,
@@ -3473,7 +3787,8 @@
 				"Champurrado",
 				"Tepache"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 316,
@@ -3484,7 +3799,8 @@
 				"Rodillo",
 				"Cucharón"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 317,
@@ -3495,7 +3811,8 @@
 				"Cacao",
 				"Ajonjolí"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 318,
@@ -3506,7 +3823,8 @@
 				"Atole",
 				"Tisana"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 319,
@@ -3517,7 +3835,8 @@
 				"Café de olla",
 				"Tepache"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 320,
@@ -3528,7 +3847,8 @@
 				"Olla",
 				"Metate"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 321,
@@ -3539,7 +3859,8 @@
 				"Pozole blanco",
 				"Tinga de pollo"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 322,
@@ -3550,7 +3871,8 @@
 				"Una hierba de romero mediterráneo",
 				"Una alga marina"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 323,
@@ -3561,7 +3883,8 @@
 				"Pulpo",
 				"Sardina"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 324,
@@ -3572,7 +3895,8 @@
 				"Pesto",
 				"Salsa tártara"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 325,
@@ -3583,7 +3907,8 @@
 				"Lechuga",
 				"Nopal"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 326,
@@ -3594,7 +3919,8 @@
 				"Asándolo en seco",
 				"Metiéndolo al congelador"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 327,
@@ -3605,7 +3931,8 @@
 				"Chile chilhuacle negro",
 				"Chile morita"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 328,
@@ -3616,7 +3943,8 @@
 				"Aceituna",
 				"Almendra"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 329,
@@ -3627,7 +3955,8 @@
 				"Betabel",
 				"Rábano"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 330,
@@ -3638,7 +3967,8 @@
 				"Una torta",
 				"Una tostada"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 331,
@@ -3649,7 +3979,8 @@
 				"Guajolote",
 				"Codorniz"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 332,
@@ -3660,7 +3991,8 @@
 				"Oreja",
 				"Pierna"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 333,
@@ -3671,7 +4003,8 @@
 				"Cubrirlo de azúcar",
 				"Hervirlo en agua sola"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 334,
@@ -3682,7 +4015,8 @@
 				"Jalapeño verde",
 				"Guajillo"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 335,
@@ -3693,7 +4027,8 @@
 				"Ensalada de nopales",
 				"Pico de gallo"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 336,
@@ -3704,7 +4039,8 @@
 				"Yuca",
 				"Camote blanco"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 337,
@@ -3715,7 +4051,8 @@
 				"Jengibre",
 				"Cúrcuma"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 338,
@@ -3726,7 +4063,8 @@
 				"Granada",
 				"Melón"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 339,
@@ -3737,7 +4075,8 @@
 				"Lasaña de carne",
 				"Fideo seco rojo"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 340,
@@ -3748,7 +4087,8 @@
 				"Nuez pecana",
 				"Nuez moscada"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 341,
@@ -3759,7 +4099,8 @@
 				"Polvorón",
 				"Capirotada"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 342,
@@ -3770,7 +4111,8 @@
 				"La masa se estira sobre la rodilla cubierta con un paño",
 				"Tienen hueso"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 343,
@@ -3781,7 +4123,8 @@
 				"Un comal cuadrado",
 				"Un molde de metal caliente"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 344,
@@ -3792,7 +4135,8 @@
 				"Lo rellenan de sal",
 				"Lo entierran con semillas"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 345,
@@ -3803,7 +4147,8 @@
 				"Ate",
 				"Mazapán de cacahuate"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 346,
@@ -3814,7 +4159,8 @@
 				"Lechuga",
 				"Biznaga"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 347,
@@ -3825,7 +4171,8 @@
 				"Un anillo ovalado",
 				"Una cruz"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 348,
@@ -3836,7 +4183,8 @@
 				"Los mares",
 				"Las estaciones de tren"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 349,
@@ -3847,7 +4195,8 @@
 				"Clavo de olor",
 				"Flor de naranjo"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 350,
@@ -3858,7 +4207,8 @@
 				"Papel celofán",
 				"Hojas secas de maíz"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 351,
@@ -3869,7 +4219,8 @@
 				"Hoja de aguacate",
 				"Hoja de plátano"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 352,
@@ -3880,7 +4231,8 @@
 				"Horneado sin agua",
 				"Parrilla directa"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 353,
@@ -3891,7 +4243,8 @@
 				"Tamal de rajas",
 				"Tamal de elote"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 1
 		},
 		{
 			"id": 354,
@@ -3902,7 +4255,8 @@
 				"Pambazo de papa",
 				"Guajolota"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 355,
@@ -3913,7 +4267,8 @@
 				"Cacahuates garapiñados",
 				"Cacahuates japoneses"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 356,
@@ -3924,7 +4279,8 @@
 				"Toronja",
 				"Mandarina"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 357,
@@ -3935,7 +4291,8 @@
 				"Oblea de cajeta",
 				"Mazapán"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 358,
@@ -3946,7 +4303,8 @@
 				"Natilla",
 				"Flan"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 1
 		},
 		{
 			"id": 359,
@@ -3957,7 +4315,8 @@
 				"Guayaba",
 				"Mango"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 360,
@@ -3968,7 +4327,8 @@
 				"Pan de caja",
 				"Bolillo salado"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		}
 	],
 	"Navidad en el mundo": [
@@ -3981,7 +4341,8 @@
 				"1970",
 				"1985"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 362,
@@ -3992,7 +4353,8 @@
 				"Mariah Carey",
 				"Whitney Houston"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 363,
@@ -4003,7 +4365,8 @@
 				"Pet Shop Boys",
 				"Wham!"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 364,
@@ -4014,7 +4377,8 @@
 				"Alemán",
 				"Francés"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 365,
@@ -4025,7 +4389,8 @@
 				"Colombia",
 				"Venezuela"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 366,
@@ -4036,7 +4401,8 @@
 				"Elvis Presley",
 				"Frank Sinatra"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 367,
@@ -4047,7 +4413,8 @@
 				"Charles Dickens",
 				"Mark Twain"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 368,
@@ -4058,7 +4425,8 @@
 				"Grecia",
 				"Francia"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 369,
@@ -4069,7 +4437,8 @@
 				"San Patricio",
 				"San Agustín"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 370,
@@ -4080,7 +4449,8 @@
 				"India",
 				"Alemania"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 371,
@@ -4091,7 +4461,8 @@
 				"Austria",
 				"Suiza"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 372,
@@ -4102,7 +4473,8 @@
 				"Chopin",
 				"Mozart"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 373,
@@ -4113,7 +4485,8 @@
 				"Londres",
 				"París"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 374,
@@ -4124,7 +4497,8 @@
 				"Estados Unidos",
 				"Inglaterra"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 375,
@@ -4135,7 +4509,8 @@
 				"Apolo 11",
 				"Apolo 8"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 376,
@@ -4146,7 +4521,8 @@
 				"Nueva York",
 				"Londres"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 377,
@@ -4157,7 +4533,8 @@
 				"Vinales",
 				"Lupercales"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 378,
@@ -4168,7 +4545,8 @@
 				"Islandia",
 				"Suecia"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 379,
@@ -4179,7 +4557,8 @@
 				"Muérdago",
 				"Acebo"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 1
 		},
 		{
 			"id": 380,
@@ -4190,7 +4569,8 @@
 				"Ecuador",
 				"Colombia"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 381,
@@ -4201,7 +4581,8 @@
 				"Novena de Aguinaldos",
 				"Corona de Adviento"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 382,
@@ -4212,7 +4593,8 @@
 				"Invierno",
 				"Verano"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 383,
@@ -4223,7 +4605,8 @@
 				"La Pastorella",
 				"La Madonnina"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 384,
@@ -4234,7 +4617,8 @@
 				"Nápoles",
 				"Milán"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 385,
@@ -4245,7 +4629,8 @@
 				"Hojas de col",
 				"Hojas de maíz"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 386,
@@ -4256,7 +4641,8 @@
 				"Avellana",
 				"Nuez"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 387,
@@ -4267,7 +4653,8 @@
 				"Rompope",
 				"Coquito"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 388,
@@ -4278,7 +4665,8 @@
 				"Mille-feuille",
 				"Galette des Rois"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 389,
@@ -4289,7 +4677,8 @@
 				"Flan",
 				"Arequipe"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 390,
@@ -4300,7 +4689,8 @@
 				"Ecuador",
 				"Colombia"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 391,
@@ -4311,7 +4701,8 @@
 				"Chocolate caliente",
 				"Ponche de frutas"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 392,
@@ -4322,7 +4713,8 @@
 				"Corea del Sur",
 				"Japón"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 393,
@@ -4333,7 +4725,8 @@
 				"Turku",
 				"Oulu"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 394,
@@ -4344,7 +4737,8 @@
 				"Siete",
 				"Nueve"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 395,
@@ -4355,7 +4749,8 @@
 				"Un reno",
 				"Una cabra"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 3
 		},
 		{
 			"id": 396,
@@ -4366,7 +4761,8 @@
 				"Santa Lucía",
 				"Santa Cecilia"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 397,
@@ -4377,7 +4773,8 @@
 				"El Cuco",
 				"Krampus"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 398,
@@ -4388,7 +4785,8 @@
 				"Viejito Pascuero",
 				"Papá Noel"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 399,
@@ -4399,7 +4797,8 @@
 				"Tata Pascual",
 				"Abuelito Navideño"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 400,
@@ -4410,7 +4809,8 @@
 				"Cola de mono",
 				"Rompope"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 401,
@@ -4421,7 +4821,8 @@
 				"Hallulla",
 				"Pan de jamón"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 402,
@@ -4432,7 +4833,8 @@
 				"Arroz con gandules",
 				"Tacu tacu"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 403,
@@ -4443,7 +4845,8 @@
 				"Parrandas",
 				"Posadas"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 404,
@@ -4454,7 +4857,8 @@
 				"Cali",
 				"Bogotá"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 405,
@@ -4465,7 +4869,8 @@
 				"Campana",
 				"Luna"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 406,
@@ -4476,7 +4881,8 @@
 				"Una canasta",
 				"Un calcetín colgado"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 407,
@@ -4487,7 +4893,8 @@
 				"Strudel",
 				"Brezel"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 408,
@@ -4498,7 +4905,8 @@
 				"Weihnachtsmarkt",
 				"Flohmarkt"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 409,
@@ -4509,7 +4917,8 @@
 				"24 de diciembre",
 				"26 de diciembre"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 410,
@@ -4520,7 +4929,8 @@
 				"Un listón del árbol",
 				"Un Christmas cracker"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 2
 		},
 		{
 			"id": 411,
@@ -4531,7 +4941,8 @@
 				"Trifle",
 				"Scone"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		},
 		{
 			"id": 412,
@@ -4542,7 +4953,8 @@
 				"Cataluña",
 				"Galicia"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 3
 		},
 		{
 			"id": 413,
@@ -4553,7 +4965,8 @@
 				"Sinterklaas",
 				"Befana"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 414,
@@ -4564,7 +4977,8 @@
 				"La Primitiva",
 				"Sorteo del Niño"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 2
 		},
 		{
 			"id": 415,
@@ -4575,7 +4989,8 @@
 				"Bolonia",
 				"Roma"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 416,
@@ -4586,7 +5001,8 @@
 				"Papai Noel",
 				"Père Noël"
 			],
-			"correcta": 3
+			"correcta": 3,
+			"dificultad": 1
 		},
 		{
 			"id": 417,
@@ -4597,7 +5013,8 @@
 				"Bacalao",
 				"Sardina"
 			],
-			"correcta": 2
+			"correcta": 2,
+			"dificultad": 2
 		},
 		{
 			"id": 418,
@@ -4608,7 +5025,8 @@
 				"La llegada del sacerdote",
 				"El toque de las campanas"
 			],
-			"correcta": 0
+			"correcta": 0,
+			"dificultad": 3
 		},
 		{
 			"id": 419,
@@ -4619,7 +5037,8 @@
 				"Samoa",
 				"Australia"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 3
 		},
 		{
 			"id": 420,
@@ -4630,7 +5049,8 @@
 				"Cottesloe",
 				"Gold Coast"
 			],
-			"correcta": 1
+			"correcta": 1,
+			"dificultad": 2
 		}
 	]
 }
