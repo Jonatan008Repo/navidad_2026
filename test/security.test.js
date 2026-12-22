@@ -7,7 +7,8 @@ import {catalog, createService} from '../game.js';
 const room = {action:'create', online:true, teams:false, length:5, challenges:false, categories:[catalog[0].name], names:[]};
 
 async function start(t, options) {
-  const server = buildServer(options);
+  // Tests choose trustProxy themselves: the TRUST_PROXY of the machine running them (e.g. Render) must not change results.
+  const server = buildServer({trustProxy:false, ...options});
   await new Promise(resolve => server.listen(0, '0.0.0.0', resolve));
   t.after(() => server.close());
   const port = server.address().port;

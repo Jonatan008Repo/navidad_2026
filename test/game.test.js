@@ -291,7 +291,7 @@ test('Rechaza configuraciones no válidas y elimina salas inactivas', () => {
 });
 
 test('HTTP sirve los recursos del juego, crea una sala y protege el banco de respuestas', async t => {
-  const server = buildServer();
+  const server = buildServer({trustProxy:false});
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   t.after(() => server.close());
   const base = 'http://127.0.0.1:' + server.address().port;
