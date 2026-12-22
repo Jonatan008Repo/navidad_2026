@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {networkInterfaces} from 'node:os';
-import {buildServer, limits} from '../server.js';
+import {addresses, buildServer, limits} from '../server.js';
 import {catalog, createService} from '../game.js';
 
 const room = {action:'create', online:true, teams:false, length:5, challenges:false, categories:[catalog[0].name], names:[]};
@@ -83,9 +83,9 @@ test('S3 · Falsificar la cabecera Host no revela las IP de la red local', async
 
 test('S3 · Detrás de un proxy en el mismo equipo, los visitantes no ven las IP de la red local', async t => {
   const catalog = async (port, headers = {}) => (await (await fetch(`http://127.0.0.1:${port}/catalog`, {headers})).json()).addresses;
-  // The host's own browser, without a proxy, still gets them (when this machine has a LAN address).
+  // The host's own browser, without a proxy, still gets this machine's private addresses (none on many cloud hosts).
   const direct = await start(t);
-  assert.equal((await catalog(direct.port)).length > 0, Object.values(networkInterfaces()).flat().some(i => !i.internal && i.family === 'IPv4'));
+  assert.deepEqual(await catalog(direct.port), addresses);
   // A local proxy forwards every visitor from 127.0.0.1, often with Host: localhost.
   for (const headers of [{'X-Forwarded-For':'203.0.113.9'}, {'X-Forwarded-For':'127.0.0.1'}, {Forwarded:'for=203.0.113.9'}, {'X-Real-IP':'203.0.113.9'}]) {
     assert.deepEqual(await catalog(direct.port, headers), [], JSON.stringify(headers));

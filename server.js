@@ -16,7 +16,8 @@ const files = new Map([
   ['/qr.js','node_modules/qrcode-generator/dist/qrcode.mjs'],
   ...['app.js', 'reveal.js', 'progress.js', 'connection.js', 'icons.js', 'sound.js', 'style.css', 'art/noche.png', 'art/noche-movil.png', 'art/titulo.svg'].map(path => ['/' + path, 'public/' + path])
 ]);
-const addresses = Object.values(networkInterfaces()).flat()
+// Private LAN addresses only (cloud machines may have public or other non-private ones).
+export const addresses = Object.values(networkInterfaces()).flat()
   .filter(i => !i.internal && i.family === 'IPv4' && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(i.address))
   .map(i => i.address);
 
