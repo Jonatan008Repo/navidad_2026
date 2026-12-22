@@ -1,7 +1,7 @@
 import {revealFeedback} from './reveal.js';
 import {icon} from './icons.js';
 import {play} from './sound.js';
-import {accuracy, countdownAnnouncement, estimate, isLong, levels, optionLabel, pointsFor, tally} from './progress.js';
+import {accuracy, catchUp, countdownAnnouncement, estimate, isLong, levels, optionLabel, pointsFor} from './progress.js';
 import {api, loadCatalog, portable, qrcode} from './connection.js';
 
 const $ = selector => document.querySelector(selector);
@@ -10,6 +10,8 @@ const toolbar = $('#toolbar');
 const dialog = $('#dialog');
 const escapeHTML = str => String(str).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const key = 'trivia.navidad.';
+// In-memory fallback, only for values the browser refused to store (private browsing, full quota).
+// Stored values are always read again: another tab may have changed or deleted them.
 const volatile = new Map();
 function read(storage, name, fallback) {
   if (volatile.has(name)) return volatile.get(name);
@@ -17,8 +19,10 @@ function read(storage, name, fallback) {
   catch { return fallback; }
 }
 function write(storage, name, value) {
-  volatile.set(name, value);
-  try { window[storage].setItem(key + name, JSON.stringify(value)); } catch { /* Private browsing */ }
+  try {
+    window[storage].setItem(key + name, JSON.stringify(value));
+    volatile.delete(name);
+  } catch { volatile.set(name, value); }
 }
 const prefs = read('localStorage', 'settings', {sound:true, motion:!matchMedia('(prefers-reduced-motion: reduce)').matches});
 prefs.progress ??= true;
@@ -38,8 +42,10 @@ function seenQuestions() {
   const ids = read('localStorage', historyKey, []);
   return Array.isArray(ids) ? ids.filter(Number.isInteger).slice(-total()) : [];
 }
+// Another tab managed to store a value: it replaces any copy this tab kept only in memory.
 window.addEventListener('storage', e => {
-  if (e.key === key + historyKey || e.key === null) volatile.delete(historyKey);
+  if (e.key === null) volatile.clear();
+  else if (e.key.startsWith(key)) volatile.delete(e.key.slice(key.length));
 });
 
 let deadline = 0;
@@ -193,6 +199,7 @@ function update(next) {
   if (reconnecting) notice('Conexión restablecida');
   setReconnecting(false);
   if (next.unchanged && !room) return;
+  if (!next.unchanged) syncProgress(next);
   if (room && room.revision > next.revision) return;
   deadline = next.deadline ? Date.now() + next.deadline - next.serverTime : 0;
   if (room && room.revision === next.revision) return;
@@ -211,25 +218,33 @@ function update(next) {
       answered(next);
     } else ding('join');
   }
-  if ((modal === 'scores' && switched) || (modal === 'early' && next.phase !== 'question')) dialog.close();
+  // "Close question" refers to one turn: any change of turn or phase makes it stale.
+  if ((modal === 'scores' || modal === 'early') && switched) dialog.close();
   if (modal === 'scores' && dialog.open) openModal('scores','Marcador',standings(next.phase === 'reveal'));
   show('room', switched);
   if (switched && next.phase === 'finished' && prefs.motion) celebrate();
   if (switched && next.phase === 'reveal') popEmoji(next);
 }
 
-// Vibrate and count local progress only on the device that answered (any device on one screen).
+// Vibrate only on the device that answered (any device on one screen).
 function answered(view) {
   const player = view.players.find(p => p.id === view.turn);
   if (!player || (view.online && view.me !== view.turn)) return;
   const hit = player.answered && player.answer === view.correct;
   // Browsers refuse to vibrate before the first real tap on the page.
   if (prefs.sound && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(hit ? 40 : [40, 60, 40]);
-  const counted = view.matchId + ':' + view.round;
-  if (prefs.progress && read('localStorage', 'progressLast', '') !== counted) {
-    write('localStorage', 'progress', tally(read('localStorage', 'progress', {}), view.question.category, hit));
-    write('localStorage', 'progressLast', counted);
-  }
+}
+
+// Per-category progress comes from the results the server keeps, not from watching each reveal:
+// a suspended tab that skips a reveal still counts that question when it comes back.
+function syncProgress(view) {
+  if (!prefs.progress || !view.matchId || !view.players) return;
+  const results = view.players.flatMap(p => p.results ?? []);
+  const saved = read('localStorage', 'progressCounted', {});
+  const {stats, counted} = catchUp(read('localStorage', 'progress', {}), saved, view.matchId, results);
+  if (counted === saved) return;
+  write('localStorage', 'progress', stats);
+  write('localStorage', 'progressCounted', counted);
 }
 
 // The answering participant's emoji fades in and out; it shows without fading if animations are off.
@@ -602,7 +617,10 @@ function category(i) {
     ${primary('choose','Jugar esta categoría','data-index="' + i + '"')}`);
 }
 
+// The round a "close question" confirmation was opened for, so it can never close a later turn.
+let earlyRound = null;
 function confirmChoice(heading, message, action, text) {
+  earlyRound = action === 'reveal' ? room.round : null;
   openModal(action === 'reveal' ? 'early' : 'confirm', heading, '<p>' + message + '</p>' + primary(action,text) + cmd('dismiss','Cancelar','link'));
 }
 
@@ -716,8 +734,11 @@ document.addEventListener('click', event => {
     case 'remove': return send('remove',{id:Number(id)});
     case 'early': return confirmChoice('¿Cerrar pregunta?', 'Si aún no respondió, ' + playerName(room.players.find(p => p.id === room.turn)) + ' se quedará sin puntos en esta pregunta.', 'reveal','Mostrar solución');
     case 'answer': return send('answer',{id:room.turn,answer:i});
-    case 'leave':
     case 'reveal':
+      dialog.close();
+      // Sent with the round it was confirmed for: if the turn changed, the server refuses it.
+      return send('reveal', earlyRound === null ? {} : {round:earlyRound});
+    case 'leave':
     case 'start':
     case 'next':
     case 'again':

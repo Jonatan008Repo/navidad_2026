@@ -30,7 +30,13 @@ const securityHeaders = {
 };
 
 // Fixed-window counter per key. Limits: [max hits, window in ms].
-export const limits = {api: [40, 10000], create: [10, 600000], joinFail: [10, 60000]};
+// A whole family can share one public IP (NAT): each device polls about 11 times every 10 s,
+// so players are limited per session and the per-IP ceiling leaves room for 24 devices.
+// Requests without a valid session (create, join, guesses) keep the strict per-IP quota.
+export const limits = {
+  ip: [600, 10000], session: [30, 10000], api: [40, 10000],
+  create: [10, 600000], joinFail: [10, 60000]
+};
 function limiter(now) {
   const windows = new Map();
   return {
@@ -74,7 +80,7 @@ export function buildServer({now = Date.now, trustProxy = process.env.TRUST_PROX
     };
     try {
       if (req.method === 'POST' && path === '/api') {
-        if (limit.hit('api', client)) return tooMany('api', 'Demasiadas peticiones. Espera unos segundos.');
+        if (limit.hit('ip', client)) return tooMany('ip', 'Demasiadas peticiones. Espera unos segundos.');
         if (req.headers['content-type']?.split(';')[0] !== 'application/json') return json(415, {error:'Se requiere JSON.'});
         let raw = '';
         req.setEncoding('utf8');
@@ -85,19 +91,30 @@ export function buildServer({now = Date.now, trustProxy = process.env.TRUST_PROX
         let body;
         try { body = JSON.parse(raw); } catch { return json(400, {error:'JSON no válido.'}); }
         const action = body?.action;
+        // A real seat is limited on its own, so devices behind the same router don't starve each other.
+        const seat = service.member(body ?? undefined);
+        if (seat ? limit.hit('session', body.code + body.token) : limit.hit('api', client)) {
+          return tooMany(seat ? 'session' : 'api', 'Demasiadas peticiones. Espera unos segundos.');
+        }
         if (action === 'create' && limit.hit('create', client)) return tooMany('create', 'Has creado demasiadas salas. Espera unos minutos.');
-        if (action === 'join' && limit.blocked('joinFail', client)) return tooMany('joinFail', 'Demasiados códigos incorrectos. Espera un minuto.');
+        // Any request that names a room without a valid seat is a code lookup, whatever its action.
+        const lookup = !seat && action !== 'create' && body?.code !== undefined;
+        if (lookup && limit.blocked('joinFail', client)) return tooMany('joinFail', 'Demasiados códigos incorrectos. Espera un minuto.');
         try {
           return json(200, service.request(body));
         } catch (e) {
           // Count wrong room codes so nobody can try all 90,000 of them.
-          if (action === 'join' && e instanceof GameError && e.status === 404) limit.hit('joinFail', client);
+          if (lookup && e instanceof GameError && e.status === 404) limit.hit('joinFail', client);
           throw e;
         }
       }
       if (req.method === 'GET' && path === '/catalog') {
-        // Only the host's own machine sees the LAN addresses: the Host header alone can be forged.
-        const local = loopback(req.socket.remoteAddress) && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host ?? '');
+        // Only the host's own browser sees the LAN addresses: the Host header alone can be forged, and
+        // behind a reverse proxy every visitor arrives from loopback. A proxy (declared with TRUST_PROXY
+        // or revealed by its forwarding headers) means a public server, where LAN addresses are useless.
+        const proxied = trustProxy || ['x-forwarded-for', 'forwarded', 'x-real-ip'].some(name => name in req.headers);
+        const local = !proxied && loopback(req.socket.remoteAddress) && loopback(client) &&
+          /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host ?? '');
         return json(200, {catalog, emojis, addresses: local ? addresses : []});
       }
       if (req.method !== 'GET' || !files.has(path)) return json(404, {error:'No encontrado.'});

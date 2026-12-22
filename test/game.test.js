@@ -271,6 +271,11 @@ test('Anfitrión sin jugar, salida de participantes y retos desactivados', () =>
   assert.equal(back.round,3);
   assert.equal(back.turn,first);
   assert.equal(back.shown.length,3);
+  // Closing the question of the player who left must not close the next player's turn.
+  assert.throws(() => call(request,turn2,'reveal'),/ha cambiado/);
+  const still = call(request,host,'state');
+  assert.equal(still.phase,'question');
+  assert.equal(still.round,3);
   call(request,byId(first),'leave');
   assert.equal(call(request,host,'state').phase,'lobby');
 });
@@ -302,6 +307,29 @@ test('HTTP sirve los recursos del juego, crea una sala y protege el banco de res
   const host = await (await post(defaults)).json();
   const guest = await (await post({action:'join',code:host.code,name:'Isa'})).json();
   assert.equal(guest.players[0].name,'Isa');
-  assert.equal((await post({action:'state',code:host.code})).status,403);
+  assert.equal((await post({action:'state',code:host.code})).status,404);
   assert.equal((await post({action:'create',names:['x'.repeat(4500)]})).status,413);
+});
+
+test('Cada resultado queda en el servidor aunque un dispositivo no viera la solución, y solo lo recibe su dueño', () => {
+  let now = 0;
+  const {request} = createService(() => now);
+  let host = request({...defaults, autoNext:true, seconds:15, names:['Guía'], length:5});
+  const guest = request({action:'join', code:host.code, name:'Ana'});
+  host = call(request,host,'start');
+  const sessions = {[host.me]:host, [guest.me]:guest};
+  const owner = host.turn;
+  const category = host.question.category;
+  // The owner's tab sleeps: the turn times out and auto-advances without it ever seeing the reveal.
+  now += 15000; call(request,host,'state');
+  now += autoSeconds * 1000;
+  const back = call(request,host,'state');
+  assert.equal(back.round,1);
+  assert.equal(back.phase,'question');
+  const mine = call(request,sessions[owner],'state');
+  assert.deepEqual(mine.players.find(p => p.id === owner).results, [{round:0, category, hit:false}]);
+  // Online, nobody receives someone else's results.
+  const other = Object.values(sessions).find(s => s.me !== owner);
+  const theirs = call(request,other,'state');
+  assert.equal(theirs.players.find(p => p.id === owner).results, undefined);
 });

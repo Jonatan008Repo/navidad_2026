@@ -153,7 +153,7 @@ class Room {
     this.round = 0;
     this.shown = [];
     this.lastCategory = null;
-    for (const p of this.players) Object.assign(p, {score:0, hits:0, asked:0, streak:0, best:0, level:1, misses:[]});
+    for (const p of this.players) Object.assign(p, {score:0, hits:0, asked:0, streak:0, best:0, level:1, misses:[], results:[]});
     this.ask();
   }
 
@@ -212,6 +212,8 @@ class Room {
     const player = this.turn();
     const q = this.deck[this.round];
     player.asked++;
+    // Every result stays on the server, so a device that missed this reveal can still catch up.
+    player.results.push({round:this.round, category:q.category, hit:player.answer === q.correct});
     if (player.answer === q.correct) {
       player.score += points[q.level];
       player.hits++;
@@ -250,7 +252,9 @@ class Room {
       answered: p.answer != null, timedOut: !!p.timedOut,
       answer: phase === 'reveal' || p === me ? p.answer : undefined,
       // The review of missed questions is only shown once the game is over.
-      misses: phase === 'finished' ? p.misses : undefined
+      misses: phase === 'finished' ? p.misses : undefined,
+      // Online, each device only gets its own results; on one screen, everyone's.
+      results: !online || p === me ? p.results ?? [] : undefined
     }));
     if (phase === 'question' || phase === 'reveal') {
       const {correct, player, recycled, age, ...question} = this.deck[round];
@@ -298,7 +302,7 @@ class Room {
         check(this.phase === 'finished', 'La partida sigue en curso.');
         if (this.online) {
           this.phase = 'lobby';
-          for (const p of this.players) Object.assign(p, {score:0, hits:0, asked:0, streak:0, best:0, misses:[], answer:null, timedOut:false});
+          for (const p of this.players) Object.assign(p, {score:0, hits:0, asked:0, streak:0, best:0, misses:[], results:[], answer:null, timedOut:false});
         } else this.start();
         break;
       case 'remove':
@@ -338,6 +342,9 @@ export function createService(now = Date.now) {
       return {token: room.host, ...room.view(room.host)};
     }
     const room = rooms.get(code);
+    // Without a valid seat, a missing room and someone else's room must look the same,
+    // or any action would tell whether a code exists without spending a join attempt.
+    if (action !== 'join') check(member(body), 'La sala no existe, ya se cerró o ya no formas parte de ella.', 404);
     check(room, 'La sala no existe o ya se cerró.', 404);
     if (action === 'join') {
       check(room.online, 'Esta partida se juega en una sola pantalla.');
@@ -367,5 +374,10 @@ export function createService(now = Date.now) {
       if (idle > 6 * 3600000 || (room.phase === 'lobby' && idle > 30 * 60000)) rooms.delete(code);
     }
   }
-  return {request, expire};
+  // Whether a request carries a real seat in a room, without touching the room (used for rate limits).
+  function member({code, token} = {}) {
+    const room = typeof code === 'string' && rooms.get(code);
+    return !!room && typeof token === 'string' && (token === room.host || (room.online && room.players.some(p => p.token === token)));
+  }
+  return {request, expire, member};
 }

@@ -54,10 +54,11 @@ test('S2 · Se bloquea adivinar códigos de sala por fuerza bruta', async t => {
 test('S1/S2 · El límite general frena la inundación de peticiones y se recupera con el tiempo', async t => {
   let now = 0;
   const {post} = await start(t, {now: () => now});
-  for (let i = 0; i < limits.api[0]; i++) assert.notEqual((await post({action:'state', code:'00000'})).status, 429);
-  assert.equal((await post({action:'state', code:'00000'})).status, 429);
+  // Requests without a room code: only the general anonymous quota applies to them.
+  for (let i = 0; i < limits.api[0]; i++) assert.notEqual((await post({action:'state'})).status, 429);
+  assert.equal((await post({action:'state'})).status, 429);
   now += limits.api[1];
-  assert.equal((await post({action:'state', code:'00000'})).status, 404);
+  assert.equal((await post({action:'state'})).status, 404);
 });
 
 test('S1/S2 · Tras un proxy de confianza, los límites distinguen a cada cliente', async t => {
@@ -80,6 +81,21 @@ test('S3 · Falsificar la cabecera Host no revela las IP de la red local', async
   assert.deepEqual(body.addresses, []);
 });
 
+test('S3 · Detrás de un proxy en el mismo equipo, los visitantes no ven las IP de la red local', async t => {
+  const catalog = async (port, headers = {}) => (await (await fetch(`http://127.0.0.1:${port}/catalog`, {headers})).json()).addresses;
+  // The host's own browser, without a proxy, still gets them (when this machine has a LAN address).
+  const direct = await start(t);
+  assert.equal((await catalog(direct.port)).length > 0, Object.values(networkInterfaces()).flat().some(i => !i.internal && i.family === 'IPv4'));
+  // A local proxy forwards every visitor from 127.0.0.1, often with Host: localhost.
+  for (const headers of [{'X-Forwarded-For':'203.0.113.9'}, {'X-Forwarded-For':'127.0.0.1'}, {Forwarded:'for=203.0.113.9'}, {'X-Real-IP':'203.0.113.9'}]) {
+    assert.deepEqual(await catalog(direct.port, headers), [], JSON.stringify(headers));
+  }
+  // With TRUST_PROXY the server knows it is public: never, not even for a request that looks local.
+  const proxied = await start(t, {trustProxy:true});
+  assert.deepEqual(await catalog(proxied.port), []);
+  assert.deepEqual(await catalog(proxied.port, {'X-Forwarded-For':'203.0.113.9'}), []);
+});
+
 test('S4 · Las respuestas llevan CSP y prohíben incrustar el juego en otra web', async t => {
   const {port} = await start(t);
   for (const path of ['/', '/app.js', '/catalog']) {
@@ -92,4 +108,53 @@ test('S4 · Las respuestas llevan CSP y prohíben incrustar el juego en otra web
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff', path);
     await res.arrayBuffer();
   }
+});
+
+test('Hasta 24 dispositivos detrás de la misma IP pueden jugar sin que el límite los frene', async t => {
+  let now = 0;
+  const {post} = await start(t, {now: () => now});
+  const host = await (await post(room)).json();
+  const guests = [];
+  for (let i = 0; i < 23; i++) guests.push(await (await post({action:'join', code:host.code, name:'Jugador ' + i})).json());
+  const devices = [host, ...guests];
+  // Ten seconds of polling from every device, a little faster than the real client (950 ms).
+  for (let poll = 0; poll < 11; poll++) {
+    const statuses = await Promise.all(devices.map(d => post({action:'state', code:host.code, token:d.token}).then(r => r.status)));
+    assert.ok(statuses.every(status => status === 200), 'Sondeo ' + poll + ': ' + statuses.join(','));
+  }
+});
+
+test('Un dispositivo que abusa se frena solo, sin afectar al resto ni abrir la puerta a tokens falsos', async t => {
+  let now = 0;
+  const {post} = await start(t, {now: () => now});
+  const host = await (await post(room)).json();
+  const guest = await (await post({action:'join', code:host.code, name:'Luz'})).json();
+  const poll = d => post({action:'state', code:host.code, token:d.token}).then(r => r.status);
+  for (let i = 0; i < limits.session[0]; i++) assert.equal(await poll(guest), 200);
+  assert.equal(await poll(guest), 429);
+  assert.equal(await poll(host), 200);
+  // Invented tokens are not a session: they share the strict anonymous quota of the IP.
+  let blocked = false;
+  for (let i = 0; i <= limits.api[0] && !blocked; i++) blocked = await poll({token:'falso' + i}) === 429;
+  assert.ok(blocked);
+  now += limits.session[1];
+  assert.equal(await poll(guest), 200);
+});
+
+test('S2 · Ninguna acción sin sesión revela si una sala existe ni esquiva el límite de códigos', async t => {
+  const {post} = await start(t);
+  const host = await (await post(room)).json();
+  const missing = host.code === '10000' ? '10001' : '10000';
+  const reply = async body => { const res = await post(body); return [res.status, (await res.json()).error]; };
+  // An existing room and a missing one answer exactly the same, with or without an invented token.
+  for (const action of ['state', 'answer', 'start', 'leave']) {
+    assert.deepEqual(await reply({action, code:host.code}), await reply({action, code:missing}), action);
+    assert.deepEqual(await reply({action, code:host.code, token:'falso'}), await reply({action, code:missing, token:'falso'}), action);
+  }
+  // Those lookups spend the same attempts as a wrong join: after them, even the right code is refused.
+  const blocked = await post({action:'join', code:host.code, name:'Intruso'});
+  assert.equal(blocked.status, 429);
+  assert.match((await blocked.json()).error, /códigos incorrectos/);
+  // The host's own session is not a lookup and keeps working.
+  assert.equal((await post({action:'state', code:host.code, token:host.token})).status, 200);
 });

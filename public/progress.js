@@ -19,6 +19,22 @@ export function tally(stats, category, hit) {
   return {...stats, [category]: {asked: previous.asked + 1, hits: previous.hits + (hit ? 1 : 0)}};
 }
 
+// Adds the server's results not counted yet on this device. `counted` lists the rounds already
+// counted per match, so polling the same results again never counts them twice, and two tabs
+// playing different matches (or different players of one match) don't overwrite each other's marks.
+export function catchUp(stats, counted, matchId, results) {
+  const marks = counted && typeof counted === 'object' ? counted : {};
+  const done = Array.isArray(marks[matchId]) ? marks[matchId] : [];
+  const fresh = results.filter(r => !done.includes(r.round));
+  if (!fresh.length) return {stats, counted};
+  // Only the latest few matches are remembered; older ones are over.
+  const others = Object.entries(marks).filter(([match, rounds]) => match !== matchId && Array.isArray(rounds)).slice(-4);
+  return {
+    stats: fresh.reduce((total, r) => tally(total, r.category, r.hit), stats),
+    counted: {...Object.fromEntries(others), [matchId]: [...done, ...fresh.map(r => r.round)]}
+  };
+}
+
 // What a screen reader hears for an answer button, before and after the solution.
 export function optionLabel(letter, text, flag) {
   const state = {right:'respuesta correcta, elegida', solution:'respuesta correcta', wrong:'elegida, incorrecta', selected:'tu respuesta'}[flag];
