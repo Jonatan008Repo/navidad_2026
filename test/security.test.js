@@ -8,7 +8,7 @@ const room = {action:'create', online:true, teams:false, length:5, challenges:fa
 
 async function start(t, options) {
   // Tests choose trustProxy themselves: the TRUST_PROXY of the machine running them (e.g. Render) must not change results.
-  const server = buildServer({trustProxy:false, ...options});
+  const server = buildServer({trustProxy:false, ipHeader:'', ...options});
   await new Promise(resolve => server.listen(0, '0.0.0.0', resolve));
   t.after(() => server.close());
   const port = server.address().port;
@@ -67,6 +67,35 @@ test('S1/S2 · Tras un proxy de confianza, los límites distinguen a cada client
   for (let i = 0; i < limits.create[0]; i++) await post(room, {'X-Forwarded-For':'203.0.113.1'});
   assert.equal((await post(room, {'X-Forwarded-For':'203.0.113.1'})).status, 429);
   assert.equal((await post(room, {'X-Forwarded-For':'203.0.113.2'})).status, 200);
+});
+
+test('S2 · Tras el proxy no sirve inventar IP en X-Forwarded-For para esquivar el límite de códigos', async t => {
+  const {post} = await start(t, {trustProxy:true});
+  // Like Render: the proxy appends the real address after whatever the visitor sent.
+  for (let i = 0; i < limits.joinFail[0]; i++) {
+    assert.equal((await post({action:'join', code:'00000', name:'x'}, {'X-Forwarded-For':`198.51.100.${i}, 203.0.113.7`})).status, 404);
+  }
+  assert.equal((await post({action:'join', code:'00000', name:'x'}, {'X-Forwarded-For':'198.51.100.99, 203.0.113.7'})).status, 429);
+  // Another real visitor is not affected.
+  assert.equal((await post({action:'join', code:'00000', name:'x'}, {'X-Forwarded-For':'198.51.100.99, 203.0.113.8'})).status, 404);
+});
+
+test('S2 · Con CLIENT_IP_HEADER, los límites usan la cabecera que fija el proxy', async t => {
+  const {post} = await start(t, {trustProxy:true, ipHeader:'true-client-ip'});
+  const original = console.warn;
+  t.after(() => { console.warn = original; });
+  for (let i = 0; i < limits.joinFail[0]; i++) {
+    await post({action:'join', code:'00000', name:'x'}, {'True-Client-IP':'203.0.113.7', 'X-Forwarded-For':`198.51.100.${i}`});
+  }
+  assert.equal((await post({action:'join', code:'00000', name:'x'}, {'True-Client-IP':'203.0.113.7', 'X-Forwarded-For':'198.51.100.99'})).status, 429);
+  assert.equal((await post({action:'join', code:'00000', name:'x'}, {'True-Client-IP':'203.0.113.8'})).status, 404);
+  // If the header is missing, the server warns once and falls back to X-Forwarded-For.
+  const warnings = [];
+  console.warn = message => warnings.push(message);
+  await post({action:'join', code:'00000', name:'x'}, {'X-Forwarded-For':'203.0.113.9'});
+  await post({action:'join', code:'00000', name:'x'}, {'X-Forwarded-For':'203.0.113.9'});
+  assert.equal(warnings.length, 1);
+  assert.match(warnings[0], /true-client-ip/);
 });
 
 test('S3 · Falsificar la cabecera Host no revela las IP de la red local', async t => {

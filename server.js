@@ -60,8 +60,21 @@ function limiter(now) {
 
 const loopback = address => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(address);
 
-// Behind a reverse proxy every client shares the proxy's address: set TRUST_PROXY=1 so limits use X-Forwarded-For.
-export function buildServer({now = Date.now, trustProxy = process.env.TRUST_PROXY === '1'} = {}) {
+// The visitor's address for rate limits. Behind a reverse proxy every client shares the proxy's address,
+// so TRUST_PROXY=1 reads it from the proxy's headers instead:
+// - CLIENT_IP_HEADER names a header the proxy always overwrites (Render, behind Cloudflare: true-client-ip).
+// - Otherwise the rightmost X-Forwarded-For entry, the one the nearest proxy added. Proxies like Render
+//   append to whatever the visitor sent, so entries to its left can be invented.
+export function clientAddress(req, {trustProxy = false, ipHeader = ''} = {}) {
+  if (!trustProxy) return req.socket.remoteAddress;
+  const named = ipHeader && req.headers[ipHeader]?.trim();
+  const forwarded = req.headers['x-forwarded-for']?.split(',').map(part => part.trim()).filter(Boolean).at(-1);
+  return named || forwarded || req.socket.remoteAddress;
+}
+
+export function buildServer({now = Date.now, trustProxy = process.env.TRUST_PROXY === '1',
+  ipHeader = (process.env.CLIENT_IP_HEADER ?? '').trim().toLowerCase()} = {}) {
+  let warned = false;
   const service = createService(now);
   const limit = limiter(now);
   const cleanup = setInterval(() => { service.expire(now()); limit.sweep(); }, 60000);
@@ -74,7 +87,11 @@ export function buildServer({now = Date.now, trustProxy = process.env.TRUST_PROX
       res.writeHead(status, {'Content-Type': 'application/json; charset=utf-8'});
       res.end(JSON.stringify(data));
     };
-    const client = (trustProxy && req.headers['x-forwarded-for']?.split(',')[0].trim()) || req.socket.remoteAddress;
+    const client = clientAddress(req, {trustProxy, ipHeader});
+    if (trustProxy && ipHeader && !req.headers[ipHeader] && !warned) {
+      warned = true;
+      console.warn(`Aviso: falta la cabecera ${ipHeader}; los límites usan X-Forwarded-For. Revisa CLIENT_IP_HEADER.`);
+    }
     const tooMany = (kind, message) => {
       res.setHeader('Retry-After', String(Math.ceil(limits[kind][1] / 1000)));
       return json(429, {error: message});
